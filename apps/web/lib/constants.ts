@@ -1,5 +1,9 @@
 import type { TaskStatus } from '@taskforge/shared'
 
+export const APP_NAME = 'Whopper'
+
+export const APP_LOGO_SRC = '/whop-brandmark-orange.svg'
+
 export const TASK_CATEGORIES = [
   'Development',
   'Design',

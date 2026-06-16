@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Dialog, Heading, Text } from 'frosted-ui'
 import { Briefcase, Building2 } from 'lucide-react'
 import type { UserRole } from '@taskforge/shared'
+import { APP_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 type RoleSelectorProps = {
@@ -17,21 +18,18 @@ const roles: {
   label: string
   description: string
   icon: React.ReactNode
-  accent: string
 }[] = [
   {
     value: 'business',
     label: 'Business',
     description: 'Post tasks, fund escrow, and hire skilled workers',
     icon: <Building2 className="size-6" aria-hidden />,
-    accent: 'from-purple-500/20 to-indigo-500/10 border-purple-500/30 hover:border-purple-500/50',
   },
   {
     value: 'worker',
     label: 'Worker',
     description: 'Browse tasks, submit work, and earn on-chain',
     icon: <Briefcase className="size-6" aria-hidden />,
-    accent: 'from-cyan-500/20 to-teal-500/10 border-cyan-500/30 hover:border-cyan-500/50',
   },
 ]
 
@@ -59,13 +57,13 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
     >
       <Dialog.Content
         size="3"
-        className="max-w-md border border-white/10 bg-[#12121a]"
+        className="max-w-md overflow-hidden"
       >
         <Dialog.Title size="5" className="text-white">
           Choose your role
         </Dialog.Title>
         <Dialog.Description color="gray" className="mt-1">
-          Select how you want to use TaskForge AI. You can change this later in settings.
+          Select how you want to use {APP_NAME}. You can change this later in settings.
         </Dialog.Description>
 
         <div className="mt-6 flex flex-col gap-3" role="radiogroup" aria-label="Account role">
@@ -80,17 +78,19 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
                 onClick={() => setSelected(role.value)}
                 disabled={isSubmitting}
                 className={cn(
-                  'group relative overflow-hidden rounded-xl border p-4 text-left transition-all',
-                  'bg-gradient-to-br',
-                  role.accent,
-                  isSelected && 'ring-2 ring-white/30',
+                  'group relative overflow-hidden rounded-xl border p-4 text-left transition-colors',
+                  isSelected
+                    ? 'border-[var(--whop-orange)]/30 bg-[var(--whop-orange)]/12 ring-1 ring-[var(--whop-orange)]/25'
+                    : 'border-white/10 bg-white/[0.04] hover:border-[var(--whop-orange)]/25 hover:bg-white/[0.06]',
                 )}
               >
                 <div className="flex items-start gap-4">
                   <div
                     className={cn(
-                      'flex size-12 items-center justify-center rounded-xl bg-white/5 transition-colors',
-                      isSelected ? 'text-white' : 'text-white/60 group-hover:text-white',
+                      'flex size-12 items-center justify-center rounded-xl border transition-colors',
+                      isSelected
+                        ? 'border-[var(--whop-orange)]/30 bg-[var(--whop-orange)]/10 text-[var(--whop-orange)]'
+                        : 'border-white/10 bg-[var(--bg-secondary)] text-[var(--text-secondary)] group-hover:border-[var(--whop-orange)]/20 group-hover:text-white',
                     )}
                   >
                     {role.icon}
@@ -117,7 +117,7 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
             className={cn(
               'rounded-lg px-6 py-2.5 text-sm font-medium transition-colors',
               selected
-                ? 'bg-indigo-500 text-white hover:bg-indigo-400'
+                ? 'bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]'
                 : 'cursor-not-allowed bg-white/10 text-white/40',
             )}
           >

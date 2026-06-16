@@ -16,5 +16,5 @@ app.get('/health', (_req, res) => {
 app.use('/', aiRouter)
 
 app.listen(PORT, () => {
-  console.log(`TaskForge AI Service running on http://localhost:${PORT}`)
+  console.log(`Whopper AI Service running on http://localhost:${PORT}`)
 })

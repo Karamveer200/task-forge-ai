@@ -11,6 +11,7 @@ type ScoreRingProps = {
   label?: string
   className?: string
   invertColors?: boolean
+  color?: string
 }
 
 const getScoreColor = (score: number, invertColors: boolean) => {
@@ -28,12 +29,13 @@ export const ScoreRing = ({
   label,
   className,
   invertColors = false,
+  color: colorOverride,
 }: ScoreRingProps) => {
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
   const clampedScore = Math.min(100, Math.max(0, score))
   const offset = circumference - (clampedScore / 100) * circumference
-  const color = getScoreColor(clampedScore, invertColors)
+  const color = colorOverride ?? getScoreColor(clampedScore, invertColors)
 
   return (
     <div

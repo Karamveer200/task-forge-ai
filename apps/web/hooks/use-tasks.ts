@@ -139,7 +139,8 @@ export const useCreateTask = () => {
         throw new Error(body.error ?? 'Failed to create task')
       }
 
-      return (await response.json()) as Task
+      const json = (await response.json()) as { task: Task }
+      return json.task
     },
     onSuccess: (task) => {
       queryClient.invalidateQueries({ queryKey: taskKeys.lists() })
@@ -170,7 +171,8 @@ export const useAcceptTask = () => {
         throw new Error(body.error ?? 'Failed to accept task')
       }
 
-      return (await response.json()) as Task
+      const json = (await response.json()) as { task: Task }
+      return json.task
     },
     onMutate: async (taskId) => {
       addPending(taskId, 'accept')
@@ -230,7 +232,8 @@ export const useFundTask = () => {
         throw new Error(body.error ?? 'Failed to fund task')
       }
 
-      return (await response.json()) as Task
+      const json = (await response.json()) as { task: Task }
+      return json.task
     },
     onMutate: async ({ taskId, input }) => {
       addPending(taskId, 'fund')
@@ -289,7 +292,8 @@ export const useSubmitTask = () => {
         throw new Error(body.error ?? 'Failed to submit work')
       }
 
-      return (await response.json()) as Task
+      const json = (await response.json()) as { task: Task }
+      return json.task
     },
     onMutate: async ({ taskId }) => {
       addPending(taskId, 'submit')
@@ -346,7 +350,8 @@ export const useReleasePayment = () => {
         throw new Error(body.error ?? 'Failed to release payment')
       }
 
-      return (await response.json()) as Task
+      const json = (await response.json()) as { task: Task }
+      return json.task
     },
     onMutate: async ({ taskId }) => {
       addPending(taskId, 'release')
@@ -431,7 +436,8 @@ export const useOpenDispute = () => {
         throw new Error(body.error ?? 'Failed to open dispute')
       }
 
-      return (await response.json()) as Task
+      const json = (await response.json()) as { task: Task }
+      return json.task
     },
     onMutate: async ({ taskId }) => {
       addPending(taskId, 'dispute')

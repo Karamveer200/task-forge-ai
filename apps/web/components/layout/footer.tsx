@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Separator, Text } from 'frosted-ui'
 import { Github, Twitter } from 'lucide-react'
+import { APP_NAME } from '@/lib/constants'
 
 export const Footer = () => {
   const year = new Date().getFullYear()
@@ -9,7 +10,7 @@ export const Footer = () => {
     <footer className="mt-auto border-t border-white/5 bg-[#08080c]/60">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
         <Text size="2" color="gray">
-          © {year} TaskForge AI. Escrow-powered task marketplace.
+          © {year} {APP_NAME}. Escrow-powered task marketplace.
         </Text>
 
         <div className="flex items-center gap-6">

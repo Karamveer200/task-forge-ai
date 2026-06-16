@@ -1,26 +1,155 @@
 @import "tailwindcss";
+@import "frosted-ui/styles.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #eeeeee;
+  --whop-orange: #FA4616;
+  --whop-orange-hover: #FF5C2E;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-deep: #111111;
+  --bg-mid: #191919;
+  --bg-light: #222222;
+  --card: #222222;
+  --card-hover: #2a2a2a;
+  --text-primary: #eeeeee;
+  --text-secondary: #b4b4b4;
+  --text-muted: #7b7b7b;
+  --success: #30A46C;
+  --success-hover: #33B074;
+  --danger: #E54D2E;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: rgba(250, 70, 22, 0.35);
+  color: #eeeeee;
+}
+
+:focus-visible {
+  outline: 2px solid var(--whop-orange);
+  outline-offset: 2px;
+}
+
+/* Modal layering — sit above sticky nav (z-50) and frosted filter panels */
+.fui-DialogBackdrop,
+.fui-DialogOverlay {
+  z-index: 100;
+}
+
+.fui-DialogOverlay {
+  isolation: isolate;
+}
+
+.fui-DialogBackdrop[data-open] {
+  background-color: rgba(6, 6, 10, 0.72);
+}
+
+/* Glassmorphism for all frosted-ui dialogs */
+.fui-DialogContent {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(13, 13, 18, 0.82) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Command palette — higher contrast against the blurred backdrop */
+.fui-DialogContent.command-palette {
+  background-color: var(--bg-light) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 0 1px rgba(250, 70, 22, 0.08),
+    0 32px 64px rgba(0, 0, 0, 0.65) !important;
+}
+
+.command-palette .command-palette-input,
+.command-palette .command-palette-input:focus,
+.command-palette .command-palette-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.command-palette .command-palette-input::-webkit-search-decoration,
+.command-palette .command-palette-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Marketplace filter controls */
+.marketplace-filters .fui-SelectTrigger:where(.fui-variant-surface) {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.marketplace-filters .fui-SelectTrigger:where(.fui-variant-surface):where([data-popup-open]) {
+  box-shadow:
+    inset 0 0 0 1px rgba(250, 70, 22, 0.45),
+    0 0 0 1px rgba(250, 70, 22, 0.12);
+}
+
+.marketplace-filters .fui-TextFieldRoot:where(.fui-variant-surface) {
+  background-color: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.marketplace-filters .fui-TextFieldRoot:where(:has(.fui-TextFieldInput:focus)) {
+  box-shadow:
+    inset 0 0 0 1px rgba(250, 70, 22, 0.45),
+    0 0 0 1px rgba(250, 70, 22, 0.12);
+}
+
+/* Filter select menus — portaled, so class is applied directly on content */
+.filter-select-content {
+  --select-content-padding: var(--space-2);
+  background-color: var(--bg-light) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  outline: none !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 16px 40px rgba(0, 0, 0, 0.55) !important;
+}
+
+.filter-select-content :where(.fui-SelectItem[data-highlighted]:not([data-disabled])) {
+  background-color: rgba(255, 255, 255, 0.08);
 }

@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Badge, Heading, Text } from 'frosted-ui'
-import { Command, Sparkles } from 'lucide-react'
+import { Badge } from 'frosted-ui'
+import { Command } from 'lucide-react'
 import type { UserRole } from '@taskforge/shared'
+import { AppLogo } from '@/components/brand/app-logo'
 import { WalletConnectButton } from '@/components/wallet/wallet-connect-button'
+import { APP_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 type NavbarProps = {
@@ -25,13 +27,8 @@ export const Navbar = ({ role, onOpenCommandPalette }: NavbarProps) => {
     <header className="sticky top-0 z-50 border-b border-white/5 bg-[#08080c]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-8">
-          <Link href="/" className="group flex items-center gap-2.5" aria-label="TaskForge AI home">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg shadow-indigo-500/20">
-              <Sparkles className="size-4 text-white" aria-hidden />
-            </div>
-            <Heading size="4" className="bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent">
-              TaskForge AI
-            </Heading>
+          <Link href="/" className="group flex items-center" aria-label={`${APP_NAME} home`}>
+            <AppLogo wordmarkClassName="text-base font-semibold bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">

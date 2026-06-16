@@ -1,5 +1,6 @@
 -- TaskForge AI Seed Data
 -- Run after schema.sql
+-- Idempotent: safe to re-run (uses ON CONFLICT)
 
 -- Businesses (5)
 INSERT INTO profiles (id, privy_user_id, wallet_address, role, display_name, avatar_url, bio, trust_score, total_spent) VALUES
@@ -7,7 +8,8 @@ INSERT INTO profiles (id, privy_user_id, wallet_address, role, display_name, ava
 ('11111111-1111-1111-1111-111111111102', 'privy_biz_2', '0xBiz200000000000000000000000000000000002', 'business', 'Cipher Commerce', 'https://api.dicebear.com/7.x/shapes/svg?seed=cipher', 'On-chain retail infrastructure for modern brands.', 92, 28600),
 ('11111111-1111-1111-1111-111111111103', 'privy_biz_3', '0xBiz300000000000000000000000000000000003', 'business', 'Arc Protocol', 'https://api.dicebear.com/7.x/shapes/svg?seed=arc', 'DeFi protocol building the future of yield.', 85, 8900),
 ('11111111-1111-1111-1111-111111111104', 'privy_biz_4', '0xBiz400000000000000000000000000000000004', 'business', 'Pulse Media Co', 'https://api.dicebear.com/7.x/shapes/svg?seed=pulse', 'Crypto-native content and community ops.', 79, 5200),
-('11111111-1111-1111-1111-111111111105', 'privy_biz_5', '0xBiz500000000000000000000000000000000005', 'business', 'Vertex DAO', 'https://api.dicebear.com/7.x/shapes/svg?seed=vertex', 'Decentralized product collective.', 94, 45200);
+('11111111-1111-1111-1111-111111111105', 'privy_biz_5', '0xBiz500000000000000000000000000000000005', 'business', 'Vertex DAO', 'https://api.dicebear.com/7.x/shapes/svg?seed=vertex', 'Decentralized product collective.', 94, 45200)
+ON CONFLICT (id) DO NOTHING;
 
 -- Workers (10)
 INSERT INTO profiles (id, privy_user_id, wallet_address, role, display_name, avatar_url, bio, trust_score, total_earned) VALUES
@@ -20,7 +22,8 @@ INSERT INTO profiles (id, privy_user_id, wallet_address, role, display_name, ava
 ('22222222-2222-2222-2222-222222222207', 'privy_wrk_7', '0xWrk700000000000000000000000000000000007', 'worker', 'Priya Sharma', 'https://api.dicebear.com/7.x/avataaars/svg?seed=priya', 'Smart contract developer (Solidity/Rust).', 95, 32100),
 ('22222222-2222-2222-2222-222222222208', 'privy_wrk_8', '0xWrk800000000000000000000000000000000008', 'worker', 'Tyler Brooks', 'https://api.dicebear.com/7.x/avataaars/svg?seed=tyler', 'SEO & growth marketing specialist.', 81, 6100),
 ('22222222-2222-2222-2222-222222222209', 'privy_wrk_9', '0xWrk900000000000000000000000000000000009', 'worker', 'Nina Andersson', 'https://api.dicebear.com/7.x/avataaars/svg?seed=nina', 'Technical writer & documentation expert.', 90, 11400),
-('22222222-2222-2222-2222-222222222210', 'privy_wrk_10', '0xWrkA0000000000000000000000000000000000A', 'worker', 'Marcus Webb', 'https://api.dicebear.com/7.x/avataaars/svg?seed=marcus', 'QA engineer & test automation.', 84, 8700);
+('22222222-2222-2222-2222-222222222210', 'privy_wrk_10', '0xWrkA0000000000000000000000000000000000A', 'worker', 'Marcus Webb', 'https://api.dicebear.com/7.x/avataaars/svg?seed=marcus', 'QA engineer & test automation.', 84, 8700)
+ON CONFLICT (id) DO NOTHING;
 
 -- Tasks (20)
 INSERT INTO tasks (id, business_id, title, category, description, acceptance_criteria, payout_amount, token_symbol, chain, status, required_skills, deadline, escrow_tx_hash, assigned_worker_id) VALUES
@@ -43,29 +46,49 @@ INSERT INTO tasks (id, business_id, title, category, description, acceptance_cri
 ('33333333-3333-3333-3333-333333333317', '11111111-1111-1111-1111-111111111102', 'Influencer outreach campaign', 'Marketing', 'Identify and outreach to 50 crypto influencers for product launch.', '["50 contacts","Outreach templates","Tracking spreadsheet","5 confirmed partnerships"]', 500, 'USDC', 'base', 'funded', ARRAY['Marketing','Outreach'], NOW() + INTERVAL '14 days', '0xescrow017abc123def456', NULL),
 ('33333333-3333-3333-3333-333333333318', '11111111-1111-1111-1111-111111111103', 'Subgraph for protocol events', 'Development', 'Deploy The Graph subgraph indexing all protocol events on Base.', '["Subgraph deployed","Event handlers","Query examples","Hosted on Goldsky"]', 900, 'USDC', 'base', 'open', ARRAY['The Graph','Solidity','GraphQL'], NOW() + INTERVAL '14 days', NULL, NULL),
 ('33333333-3333-3333-3333-333333333319', '11111111-1111-1111-1111-111111111104', 'Newsletter template design', 'Design', 'Design 4 responsive email newsletter templates for weekly digest.', '["4 templates","Mobile responsive","Dark/light variants","HTML export"]', 320, 'USDC', 'base', 'open', ARRAY['Email Design','HTML'], NOW() + INTERVAL '7 days', NULL, NULL),
-('33333333-3333-3333-3333-333333333320', '11111111-1111-1111-1111-111111111105', 'Governance forum moderation', 'Community', 'Moderate governance forum for 30 days, enforce guidelines, summarize discussions.', '["Daily moderation","Weekly summary","Guideline enforcement","Escalation report"]', 400, 'USDC', 'base', 'accepted', ARRAY['Community Management','Governance'], NOW() + INTERVAL '30 days', '0xescrow020abc123def456', '22222222-2222-2222-2222-222222222206');
+('33333333-3333-3333-3333-333333333320', '11111111-1111-1111-1111-111111111105', 'Governance forum moderation', 'Community', 'Moderate governance forum for 30 days, enforce guidelines, summarize discussions.', '["Daily moderation","Weekly summary","Guideline enforcement","Escalation report"]', 400, 'USDC', 'base', 'accepted', ARRAY['Community Management','Governance'], NOW() + INTERVAL '30 days', '0xescrow020abc123def456', '22222222-2222-2222-2222-222222222206')
+ON CONFLICT (id) DO NOTHING;
 
--- Submissions (8)
+-- Submissions (4 — one per task; schema enforces UNIQUE(task_id))
+-- Remove superseded revision rows from earlier seed versions
+DELETE FROM ai_reviews WHERE id IN (
+  '55555555-5555-5555-5555-555555555501',
+  '55555555-5555-5555-5555-555555555502',
+  '55555555-5555-5555-5555-555555555503',
+  '55555555-5555-5555-5555-555555555504'
+);
+DELETE FROM disputes WHERE submission_id IN (
+  '44444444-4444-4444-4444-444444444401',
+  '44444444-4444-4444-4444-444444444402',
+  '44444444-4444-4444-4444-444444444403',
+  '44444444-4444-4444-4444-444444444404'
+);
+DELETE FROM task_submissions WHERE id IN (
+  '44444444-4444-4444-4444-444444444401',
+  '44444444-4444-4444-4444-444444444402',
+  '44444444-4444-4444-4444-444444444403',
+  '44444444-4444-4444-4444-444444444404'
+);
+
 INSERT INTO task_submissions (id, task_id, worker_id, submission_text, submission_url, status) VALUES
-('44444444-4444-4444-4444-444444444401', '33333333-3333-3333-3333-333333333304', '22222222-2222-2222-2222-222222222203', 'Delivered 10 Twitter threads covering DeFi trends, yield farming, and L2 scaling. Each thread includes hooks and CTAs aligned with brand voice.', 'https://docs.google.com/threads-deck', 'submitted'),
-('44444444-4444-4444-4444-444444444402', '33333333-3333-3333-3333-333333333305', '22222222-2222-2222-2222-222222222204', 'Built analytics dashboard with Recharts showing TVL, users, and volume. Includes CSV export and 5-second polling refresh.', 'https://github.com/demo/analytics-dash', 'reviewed'),
-('44444444-4444-4444-4444-444444444403', '33333333-3333-3333-3333-333333333306', '22222222-2222-2222-2222-222222222205', '90-second product demo with motion graphics, voiceover, and licensed background music. Delivered in 1080p MP4.', 'https://vimeo.com/demo-video', 'approved'),
-('44444444-4444-4444-4444-444444444404', '33333333-3333-3333-3333-333333333314', '22222222-2222-2222-2222-222222222201', 'Telegram bot deployed with price alerts and governance notifications. Admin panel included but deployment docs incomplete.', 'https://github.com/demo/tg-bot', 'disputed'),
 ('44444444-4444-4444-4444-444444444405', '33333333-3333-3333-3333-333333333304', '22222222-2222-2222-2222-222222222203', 'Revision: Added 2 bonus threads and improved hooks per feedback.', NULL, 'submitted'),
 ('44444444-4444-4444-4444-444444444406', '33333333-3333-3333-3333-333333333305', '22222222-2222-2222-2222-222222222204', 'Final dashboard with WebSocket real-time updates and mobile responsive layout.', 'https://dashboard.vertex-dao.app', 'approved'),
 ('44444444-4444-4444-4444-444444444407', '33333333-3333-3333-3333-333333333306', '22222222-2222-2222-2222-222222222205', 'Final cut with client-requested logo placement adjustments.', 'https://vimeo.com/demo-video-final', 'approved'),
-('44444444-4444-4444-4444-444444444408', '33333333-3333-3333-3333-333333333314', '22222222-2222-2222-2222-222222222201', 'Added deployment documentation and Railway config. Bot handles 3 notification types.', NULL, 'disputed');
+('44444444-4444-4444-4444-444444444408', '33333333-3333-3333-3333-333333333314', '22222222-2222-2222-2222-222222222201', 'Added deployment documentation and Railway config. Bot handles 3 notification types.', NULL, 'disputed')
+ON CONFLICT (task_id) DO UPDATE SET
+  id = EXCLUDED.id,
+  worker_id = EXCLUDED.worker_id,
+  submission_text = EXCLUDED.submission_text,
+  submission_url = EXCLUDED.submission_url,
+  status = EXCLUDED.status;
 
--- AI Reviews (8)
+-- AI Reviews (4 — latest review per submission)
 INSERT INTO ai_reviews (id, task_id, submission_id, quality_score, fraud_score, requirements_met, checklist, summary, business_recommendation, suggested_revision_request) VALUES
-('55555555-5555-5555-5555-555555555501', '33333333-3333-3333-3333-333333333304', '44444444-4444-4444-4444-444444444401', 82, 8, true, '[{"criterion":"10 threads","met":true,"evidence":"Document contains 10 distinct threads"},{"criterion":"8-12 tweets each","met":true,"evidence":"Average 10 tweets per thread"},{"criterion":"Include hooks","met":true,"evidence":"Strong opening hooks on all threads"},{"criterion":"Brand voice","met":false,"evidence":"2 threads slightly off-brand tone"}]', 'Strong submission with comprehensive thread coverage. Minor brand voice inconsistencies in threads 3 and 7.', 'approve', ''),
-('55555555-5555-5555-5555-555555555502', '33333333-3333-3333-3333-333333333305', '44444444-4444-4444-4444-444444444402', 94, 3, true, '[{"criterion":"Recharts integration","met":true,"evidence":"Multiple chart types implemented"},{"criterion":"Real-time updates","met":true,"evidence":"5s polling implemented"},{"criterion":"Responsive layout","met":true,"evidence":"Mobile breakpoints verified"},{"criterion":"CSV export","met":true,"evidence":"Export button functional"}]', 'Excellent dashboard meeting all acceptance criteria with clean code architecture.', 'approve', ''),
-('55555555-5555-5555-5555-555555555503', '33333333-3333-3333-3333-333333333306', '44444444-4444-4444-4444-444444444403', 91, 5, true, '[{"criterion":"90 seconds","met":true,"evidence":"Runtime 89.5s"},{"criterion":"1080p","met":true,"evidence":"1920x1080 confirmed"},{"criterion":"Motion graphics","met":true,"evidence":"Professional animations throughout"},{"criterion":"Background music","met":true,"evidence":"Licensed track included"}]', 'High-quality demo video ready for launch. Recommend approval.', 'approve', ''),
-('55555555-5555-5555-5555-555555555504', '33333333-3333-3333-3333-333333333314', '44444444-4444-4444-4444-444444444404', 58, 22, false, '[{"criterion":"Price alerts","met":true,"evidence":"Alert system functional"},{"criterion":"Vote notifications","met":true,"evidence":"Governance alerts working"},{"criterion":"Admin panel","met":true,"evidence":"Basic admin UI present"},{"criterion":"Deployed on Railway","met":false,"evidence":"No deployment documentation provided"}]', 'Functional bot but missing deployment requirement. Consider dispute or revision request.', 'dispute', 'Please provide Railway deployment documentation and live bot URL.'),
+('55555555-5555-5555-5555-555555555507', '33333333-3333-3333-3333-333333333304', '44444444-4444-4444-4444-444444444405', 88, 6, true, '[{"criterion":"10 threads","met":true,"evidence":"12 threads delivered"},{"criterion":"8-12 tweets each","met":true,"evidence":"Compliant"},{"criterion":"Include hooks","met":true,"evidence":"Improved hooks"},{"criterion":"Brand voice","met":true,"evidence":"All threads on-brand"}]', 'Revision successfully addressed brand voice concerns. Ready for approval.', 'approve', ''),
 ('55555555-5555-5555-5555-555555555505', '33333333-3333-3333-3333-333333333305', '44444444-4444-4444-4444-444444444406', 96, 2, true, '[{"criterion":"Recharts integration","met":true,"evidence":"Full chart suite"},{"criterion":"Real-time updates","met":true,"evidence":"WebSocket implementation"},{"criterion":"Responsive layout","met":true,"evidence":"Tested on mobile/tablet/desktop"},{"criterion":"CSV export","met":true,"evidence":"Export with date filtering"}]', 'Outstanding final submission exceeding requirements with WebSocket upgrade.', 'approve', ''),
 ('55555555-5555-5555-5555-555555555506', '33333333-3333-3333-3333-333333333306', '44444444-4444-4444-4444-444444444407', 93, 4, true, '[{"criterion":"90 seconds","met":true,"evidence":"89.8s runtime"},{"criterion":"1080p","met":true,"evidence":"Full HD confirmed"},{"criterion":"Motion graphics","met":true,"evidence":"Polished animations"},{"criterion":"Background music","met":true,"evidence":"Properly licensed"}]', 'Final video with logo adjustments meets all criteria.', 'approve', ''),
-('55555555-5555-5555-5555-555555555507', '33333333-3333-3333-3333-333333333304', '44444444-4444-4444-4444-444444444405', 88, 6, true, '[{"criterion":"10 threads","met":true,"evidence":"12 threads delivered"},{"criterion":"8-12 tweets each","met":true,"evidence":"Compliant"},{"criterion":"Include hooks","met":true,"evidence":"Improved hooks"},{"criterion":"Brand voice","met":true,"evidence":"All threads on-brand"}]', 'Revision successfully addressed brand voice concerns. Ready for approval.', 'approve', ''),
-('55555555-5555-5555-5555-555555555508', '33333333-3333-3333-3333-333333333314', '44444444-4444-4444-4444-444444444408', 72, 15, false, '[{"criterion":"Price alerts","met":true,"evidence":"Working"},{"criterion":"Vote notifications","met":true,"evidence":"Working"},{"criterion":"Admin panel","met":true,"evidence":"Present"},{"criterion":"Deployed on Railway","met":false,"evidence":"Docs added but live URL not verified"}]', 'Improved submission but deployment verification still pending.', 'request_revision', 'Please provide live Railway deployment URL for verification.');
+('55555555-5555-5555-5555-555555555508', '33333333-3333-3333-3333-333333333314', '44444444-4444-4444-4444-444444444408', 72, 15, false, '[{"criterion":"Price alerts","met":true,"evidence":"Working"},{"criterion":"Vote notifications","met":true,"evidence":"Working"},{"criterion":"Admin panel","met":true,"evidence":"Present"},{"criterion":"Deployed on Railway","met":false,"evidence":"Docs added but live URL not verified"}]', 'Improved submission but deployment verification still pending.', 'request_revision', 'Please provide live Railway deployment URL for verification.')
+ON CONFLICT (id) DO NOTHING;
 
 -- Payments
 INSERT INTO payments (id, task_id, business_id, worker_id, amount, token_symbol, chain, escrow_tx_hash, release_tx_hash, status) VALUES
@@ -74,7 +97,8 @@ INSERT INTO payments (id, task_id, business_id, worker_id, amount, token_symbol,
 ('66666666-6666-6666-6666-666666666603', '33333333-3333-3333-3333-333333333304', '11111111-1111-1111-1111-111111111104', '22222222-2222-2222-2222-222222222203', 350, 'USDC', 'base', '0xescrow004abc123def456', NULL, 'escrowed'),
 ('66666666-6666-6666-6666-666666666604', '33333333-3333-3333-3333-333333333305', '11111111-1111-1111-1111-111111111105', '22222222-2222-2222-2222-222222222204', 1200, 'USDC', 'base', '0xescrow005abc123def456', NULL, 'escrowed'),
 ('66666666-6666-6666-6666-666666666605', '33333333-3333-3333-3333-333333333306', '11111111-1111-1111-1111-111111111101', '22222222-2222-2222-2222-222222222205', 800, 'USDC', 'base', '0xescrow006abc123def456', '0xrelease006abc123def456', 'released'),
-('66666666-6666-6666-6666-666666666606', '33333333-3333-3333-3333-333333333314', '11111111-1111-1111-1111-111111111104', '22222222-2222-2222-2222-222222222201', 600, 'USDC', 'base', '0xescrow014abc123def456', NULL, 'escrowed');
+('66666666-6666-6666-6666-666666666606', '33333333-3333-3333-3333-333333333314', '11111111-1111-1111-1111-111111111104', '22222222-2222-2222-2222-222222222201', 600, 'USDC', 'base', '0xescrow014abc123def456', NULL, 'escrowed')
+ON CONFLICT (id) DO NOTHING;
 
 -- Skill Scores
 INSERT INTO skill_scores (profile_id, skill, score, completed_tasks_count) VALUES
@@ -92,7 +116,8 @@ INSERT INTO skill_scores (profile_id, skill, score, completed_tasks_count) VALUE
 ('22222222-2222-2222-2222-222222222207', 'Solidity', 97, 18),
 ('22222222-2222-2222-2222-222222222207', 'Security', 95, 12),
 ('22222222-2222-2222-2222-222222222209', 'Technical Writing', 92, 10),
-('22222222-2222-2222-2222-222222222210', 'Playwright', 87, 5);
+('22222222-2222-2222-2222-222222222210', 'Playwright', 87, 5)
+ON CONFLICT (profile_id, skill) DO NOTHING;
 
 -- Task Events (live feed)
 INSERT INTO task_events (task_id, actor_id, event_type, metadata, created_at) VALUES
@@ -111,4 +136,9 @@ INSERT INTO task_events (task_id, actor_id, event_type, metadata, created_at) VA
 
 -- Disputes
 INSERT INTO disputes (id, task_id, submission_id, opened_by, reason, ai_dispute_summary, status) VALUES
-('77777777-7777-7777-7777-777777777701', '33333333-3333-3333-3333-333333333314', '44444444-4444-4444-4444-444444444404', '11111111-1111-1111-1111-111111111104', 'Worker failed to provide Railway deployment documentation and live bot URL as required in acceptance criteria.', 'AI analysis indicates the submission meets 75% of requirements. Core bot functionality is present but deployment criterion unmet. Recommend mediation with 48-hour deadline for worker to provide live deployment proof.', 'open');
+('77777777-7777-7777-7777-777777777701', '33333333-3333-3333-3333-333333333314', '44444444-4444-4444-4444-444444444408', '11111111-1111-1111-1111-111111111104', 'Worker failed to provide Railway deployment documentation and live bot URL as required in acceptance criteria.', 'AI analysis indicates the submission meets 75% of requirements. Core bot functionality is present but deployment criterion unmet. Recommend mediation with 48-hour deadline for worker to provide live deployment proof.', 'open')
+ON CONFLICT (id) DO UPDATE SET
+  submission_id = EXCLUDED.submission_id,
+  reason = EXCLUDED.reason,
+  ai_dispute_summary = EXCLUDED.ai_dispute_summary,
+  status = EXCLUDED.status;

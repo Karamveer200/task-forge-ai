@@ -22,7 +22,7 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction): void =
   next()
 }
 
-export const aiRouter = Router()
+export const aiRouter: Router = Router()
 aiRouter.use(authMiddleware)
 
 aiRouter.post('/review-submission', async (req, res) => {
