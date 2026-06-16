@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation'
 import { usePrivy } from '@privy-io/react-auth'
 import Link from 'next/link'
 import { EmptyState, Heading, Text, Button } from 'frosted-ui'
-import { ClipboardList, Plus } from 'lucide-react'
+import { SignInRequired } from '@/components/auth/sign-in-required'
+import { ClipboardList, Plus, Building2 } from 'lucide-react'
 import { AppShell } from '@/components/layout/app-shell'
 import { BusinessAnalytics } from '@/components/dashboard/business-analytics'
 import { TaskCard } from '@/components/tasks/task-card'
@@ -38,10 +39,7 @@ export default function BusinessDashboardPage() {
   if (!authenticated) {
     return (
       <AppShell>
-        <GlassPanel className="mx-auto max-w-lg p-12 text-center">
-          <Heading size="5" className="mb-3">Sign in required</Heading>
-          <Button onClick={login}>Connect Wallet</Button>
-        </GlassPanel>
+        <SignInRequired onConnect={login} variant="business" />
       </AppShell>
     )
   }
@@ -49,14 +47,10 @@ export default function BusinessDashboardPage() {
   return (
     <AppShell>
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(250,70,22,0.12),transparent)]"
-        />
-
         <div className="relative mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="mb-3 inline-flex items-center rounded-full border border-white/8 bg-white/[0.04] px-3 py-1">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.04] px-3 py-1.5">
+              <Building2 className="size-3.5 text-[var(--whop-orange)]" aria-hidden />
               <Text size="1" className="uppercase tracking-widest text-[var(--text-muted)]">
                 Business
               </Text>
@@ -72,7 +66,8 @@ export default function BusinessDashboardPage() {
           </div>
           <Link href="/tasks/new">
             <Button
-              className="bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]"
+              size="3"
+              className="cursor-pointer bg-[var(--whop-orange)] text-white shadow-[0_0_24px_rgba(250,70,22,0.25)] hover:bg-[var(--whop-orange-hover)]"
             >
               <Plus className="mr-2 size-4" aria-hidden />
               Post Task
@@ -86,15 +81,16 @@ export default function BusinessDashboardPage() {
           aiScores={buildMockAiScoresChart(pendingReview.length)}
           totalPosted={myTasks.length}
           totalEscrow={totalEscrow}
+          activeEscrowTasks={escrowed.length}
           pendingReview={pendingReview.length}
           totalSpent={Number(activeProfile?.total_spent ?? 0)}
           avgAiScore={pendingReview.length > 0 ? 88 : 0}
         />
 
         <div className="mt-12">
-          <div className="mb-5 flex items-end justify-between gap-4">
+          <div className="mb-5 flex items-end justify-between gap-4 border-b border-white/6 pb-4">
             <div>
-              <Heading size="5" className="text-white">Your Tasks</Heading>
+              <Heading size="5" className="text-white">Your tasks</Heading>
               {myTasks.length > 0 && (
                 <Text size="2" className="mt-1 text-[var(--text-muted)]">
                   {myTasks.length} task{myTasks.length === 1 ? '' : 's'} total
@@ -117,7 +113,7 @@ export default function BusinessDashboardPage() {
                 </EmptyState.Header>
                 <EmptyState.Actions>
                   <Link href="/tasks/new">
-                    <Button className="bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]">
+                    <Button className="cursor-pointer bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]">
                       Post your first task
                     </Button>
                   </Link>

@@ -14,7 +14,7 @@ import {
 } from 'recharts'
 import { BarChart3, ClipboardList, DollarSign, Sparkles, Wallet } from 'lucide-react'
 import { GlassPanel } from '@/components/ui/glass-panel'
-import { MetricCard } from '@/components/ui/metric-card'
+import { AnimatedCounter } from '@/components/ui/animated-counter'
 import { cn } from '@/lib/utils'
 
 type ChartPoint = {
@@ -28,6 +28,7 @@ type BusinessAnalyticsProps = {
   aiScores: ChartPoint[]
   totalPosted?: number
   totalEscrow?: number
+  activeEscrowTasks?: number
   pendingReview?: number
   totalSpent?: number
   avgAiScore?: number
@@ -51,12 +52,38 @@ const axisTick = { fill: 'rgba(255,255,255,0.4)', fontSize: 11 }
 const hasChartValues = (points: ChartPoint[]) =>
   points.some((point) => point.value > 0)
 
+type StatRowProps = {
+  label: string
+  value: number
+  prefix?: string
+  icon: React.ReactNode
+}
+
+const StatRow = ({ label, value, prefix, icon }: StatRowProps) => (
+  <div className="flex items-center justify-between gap-4 px-5 py-4">
+    <div className="flex min-w-0 items-center gap-3">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/8 bg-white/[0.03] text-[var(--whop-orange)]">
+        {icon}
+      </span>
+      <Text size="2" className="text-[var(--text-secondary)]">
+        {label}
+      </Text>
+    </div>
+    <AnimatedCounter
+      value={value}
+      prefix={prefix}
+      className="shrink-0 text-lg font-semibold tracking-tight text-white"
+    />
+  </div>
+)
+
 export const BusinessAnalytics = ({
   postedTasks,
   escrowVolume,
   aiScores,
   totalPosted = 0,
   totalEscrow = 0,
+  activeEscrowTasks = 0,
   pendingReview = 0,
   totalSpent = 0,
   avgAiScore = 0,
@@ -68,38 +95,61 @@ export const BusinessAnalytics = ({
     aiScores.length > 0
 
   return (
-    <div className={cn('flex flex-col gap-8', className)}>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          label="Posted Tasks"
-          value={totalPosted}
-          icon={ClipboardList}
-          accent="orange"
-        />
-        <MetricCard
-          label="Escrowed"
-          value={totalEscrow}
-          prefix="$"
-          icon={Wallet}
-          accent="emerald"
-        />
-        <MetricCard
-          label="Pending Review"
-          value={pendingReview}
-          icon={Sparkles}
-          accent="purple"
-        />
-        <MetricCard
-          label="Total Spent"
-          value={totalSpent}
-          prefix="$"
-          icon={DollarSign}
-          accent="default"
-        />
+    <div className={cn('flex flex-col gap-10', className)}>
+      <div className="grid gap-5 lg:grid-cols-5">
+        <GlassPanel padding="lg" className="lg:col-span-3">
+          <div className="flex min-h-[168px] flex-col justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-xl border border-[var(--whop-orange)]/20 bg-[var(--whop-orange)]/10">
+                <Wallet className="size-[18px] text-[var(--whop-orange)]" aria-hidden />
+              </span>
+              <div>
+                <Text size="1" className="uppercase tracking-widest text-[var(--text-muted)]">
+                  Escrow balance
+                </Text>
+                <Text size="2" className="text-[var(--text-secondary)]">
+                  Funds locked for active work
+                </Text>
+              </div>
+            </div>
+
+            <div>
+              <AnimatedCounter
+                value={totalEscrow}
+                prefix="$"
+                className="text-5xl font-bold tracking-tight text-white sm:text-6xl"
+              />
+              <Text size="2" className="mt-2 text-[var(--text-muted)]">
+                {activeEscrowTasks === 0
+                  ? 'No tasks currently in escrow'
+                  : `${activeEscrowTasks} task${activeEscrowTasks === 1 ? '' : 's'} with payment protected`}
+              </Text>
+            </div>
+          </div>
+        </GlassPanel>
+
+        <GlassPanel padding="none" className="divide-y divide-white/6 lg:col-span-2">
+          <StatRow
+            label="Posted tasks"
+            value={totalPosted}
+            icon={<ClipboardList className="size-4" aria-hidden />}
+          />
+          <StatRow
+            label="Pending review"
+            value={pendingReview}
+            icon={<Sparkles className="size-4" aria-hidden />}
+          />
+          <StatRow
+            label="Total spent"
+            value={totalSpent}
+            prefix="$"
+            icon={<DollarSign className="size-4" aria-hidden />}
+          />
+        </GlassPanel>
       </div>
 
       <div>
-        <div className="mb-5 flex items-end justify-between gap-4">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <Heading size="5" className="text-white">
               Analytics
@@ -109,11 +159,11 @@ export const BusinessAnalytics = ({
             </Text>
           </div>
           {showCharts && avgAiScore > 0 && (
-            <div className="hidden rounded-xl border border-white/8 bg-white/[0.03] px-4 py-2 text-right sm:block">
+            <div className="rounded-xl border border-white/8 bg-white/[0.03] px-4 py-2.5 text-right">
               <Text size="1" className="uppercase tracking-wider text-[var(--text-muted)]">
-                Avg AI Score
+                Avg AI score
               </Text>
-              <Text size="4" weight="bold" className="text-violet-400">
+              <Text size="4" weight="bold" className="text-[var(--whop-orange)]">
                 {avgAiScore}%
               </Text>
             </div>
@@ -125,7 +175,7 @@ export const BusinessAnalytics = ({
             <EmptyState.Root>
               <EmptyState.Header>
                 <EmptyState.Media variant="soft" color="orange">
-                  <BarChart3 className="size-8 text-white/60" aria-hidden />
+                  <BarChart3 className="size-8 text-[var(--whop-orange)]" aria-hidden />
                 </EmptyState.Media>
                 <EmptyState.Title>No analytics yet</EmptyState.Title>
                 <EmptyState.Description>
@@ -139,7 +189,7 @@ export const BusinessAnalytics = ({
             {hasChartValues(postedTasks) && (
               <GlassPanel padding="md">
                 <Heading size="3" className="mb-1 text-white">
-                  Posted Tasks
+                  Posted tasks
                 </Heading>
                 <Text size="1" className="mb-5 text-[var(--text-muted)]">
                   Monthly task volume
@@ -179,7 +229,7 @@ export const BusinessAnalytics = ({
             {hasChartValues(escrowVolume) && (
               <GlassPanel padding="md">
                 <Heading size="3" className="mb-1 text-white">
-                  Escrow Volume
+                  Escrow volume
                 </Heading>
                 <Text size="1" className="mb-5 text-[var(--text-muted)]">
                   Funds held over time
@@ -189,8 +239,8 @@ export const BusinessAnalytics = ({
                     <AreaChart data={escrowVolume}>
                       <defs>
                         <linearGradient id="escrowGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#30A46C" stopOpacity={0.35} />
-                          <stop offset="100%" stopColor="#30A46C" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#FA4616" stopOpacity={0.28} />
+                          <stop offset="100%" stopColor="#FA4616" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid
@@ -214,7 +264,7 @@ export const BusinessAnalytics = ({
                       <Area
                         type="monotone"
                         dataKey="value"
-                        stroke="var(--success)"
+                        stroke="var(--whop-orange)"
                         strokeWidth={2}
                         fill="url(#escrowGradient)"
                       />
@@ -227,7 +277,7 @@ export const BusinessAnalytics = ({
             {aiScores.length > 0 && (
               <GlassPanel padding="md" className="lg:col-span-2">
                 <Heading size="3" className="mb-1 text-white">
-                  AI Review Scores
+                  AI review scores
                 </Heading>
                 <Text size="1" className="mb-5 text-[var(--text-muted)]">
                   Submission quality over recent weeks
@@ -237,8 +287,8 @@ export const BusinessAnalytics = ({
                     <AreaChart data={aiScores}>
                       <defs>
                         <linearGradient id="aiScoreGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#a78bfa" stopOpacity={0.3} />
-                          <stop offset="100%" stopColor="#a78bfa" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#FA4616" stopOpacity={0.25} />
+                          <stop offset="100%" stopColor="#FA4616" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid
@@ -263,7 +313,7 @@ export const BusinessAnalytics = ({
                       <Area
                         type="monotone"
                         dataKey="value"
-                        stroke="#a78bfa"
+                        stroke="var(--whop-orange)"
                         strokeWidth={2}
                         fill="url(#aiScoreGradient)"
                       />

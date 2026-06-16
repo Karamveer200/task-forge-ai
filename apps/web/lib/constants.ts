@@ -32,7 +32,7 @@ export const STATUS_COLORS: Record<TaskStatus, string> = {
   draft: 'bg-zinc-500/20 text-zinc-300 border-zinc-500/30',
   open: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
   funded: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-  accepted: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
+  accepted: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
   submitted: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
   reviewed: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
   released: 'bg-green-500/20 text-green-300 border-green-500/30',

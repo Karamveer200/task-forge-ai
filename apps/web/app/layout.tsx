@@ -36,6 +36,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} dark h-full antialiased`}
+      style={{ colorScheme: 'dark' }}
+      suppressHydrationWarning
     >
       <body
         className={`${inter.className} flex min-h-full flex-col bg-[#0a0a0a] font-sans text-[#eeeeee]`}

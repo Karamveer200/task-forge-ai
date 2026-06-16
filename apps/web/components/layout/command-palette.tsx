@@ -139,7 +139,7 @@ const ResultSection = ({
             onClick={() => onSelect(item)}
             onMouseEnter={() => onHover(globalIndex)}
             className={cn(
-              'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
+              'flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
               isActive
                 ? 'bg-[var(--whop-orange)]/12 ring-1 ring-[var(--whop-orange)]/25'
                 : 'hover:bg-white/8',

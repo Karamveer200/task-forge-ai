@@ -26,7 +26,7 @@ export const TxLink = ({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex items-center gap-1.5 font-mono text-sm text-cyan-400 hover:text-cyan-300',
+        'inline-flex cursor-pointer items-center gap-1.5 font-mono text-sm text-cyan-400 hover:text-cyan-300',
         className,
       )}
       aria-label={`View transaction ${hash} on BaseScan`}

@@ -78,7 +78,7 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
                 onClick={() => setSelected(role.value)}
                 disabled={isSubmitting}
                 className={cn(
-                  'group relative overflow-hidden rounded-xl border p-4 text-left transition-colors',
+                  'group relative cursor-pointer overflow-hidden rounded-xl border p-4 text-left transition-colors',
                   isSelected
                     ? 'border-[var(--whop-orange)]/30 bg-[var(--whop-orange)]/12 ring-1 ring-[var(--whop-orange)]/25'
                     : 'border-white/10 bg-white/[0.04] hover:border-[var(--whop-orange)]/25 hover:bg-white/[0.06]',
@@ -117,7 +117,7 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
             className={cn(
               'rounded-lg px-6 py-2.5 text-sm font-medium transition-colors',
               selected
-                ? 'bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]'
+                ? 'cursor-pointer bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]'
                 : 'cursor-not-allowed bg-white/10 text-white/40',
             )}
           >

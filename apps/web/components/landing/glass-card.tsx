@@ -26,7 +26,7 @@ export const GlassCard = ({
     className={cn(
       glassCardClass,
       paddingMap[padding],
-      hover && 'transition-colors hover:border-[#FA4616]/25 hover:bg-white/[0.06]',
+      hover && 'cursor-pointer transition-colors hover:border-[#FA4616]/25 hover:bg-white/[0.06]',
       className,
     )}
   >

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Text } from 'frosted-ui'
+import { Heading, Text } from 'frosted-ui'
 import {
   Banknote,
   Bot,
@@ -12,11 +12,13 @@ import {
   Sparkles,
 } from 'lucide-react'
 import type { TaskStatus } from '@taskforge/shared'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { cn } from '@/lib/utils'
 
 export type TimelineStep = {
   key: string
   label: string
+  shortLabel: string
   icon: React.ReactNode
   statuses: TaskStatus[]
 }
@@ -25,36 +27,42 @@ const timelineSteps: TimelineStep[] = [
   {
     key: 'created',
     label: 'Created',
+    shortLabel: 'Created',
     icon: <Sparkles className="size-4" aria-hidden />,
     statuses: ['draft', 'open'],
   },
   {
     key: 'funded',
     label: 'Funded',
+    shortLabel: 'Funded',
     icon: <Banknote className="size-4" aria-hidden />,
     statuses: ['funded'],
   },
   {
     key: 'accepted',
     label: 'Accepted',
+    shortLabel: 'Accepted',
     icon: <Handshake className="size-4" aria-hidden />,
     statuses: ['accepted'],
   },
   {
     key: 'submitted',
     label: 'Submitted',
+    shortLabel: 'Submitted',
     icon: <FileCheck className="size-4" aria-hidden />,
     statuses: ['submitted'],
   },
   {
     key: 'reviewed',
     label: 'AI Reviewed',
+    shortLabel: 'Reviewed',
     icon: <Bot className="size-4" aria-hidden />,
     statuses: ['reviewed'],
   },
   {
     key: 'released',
     label: 'Payment Released',
+    shortLabel: 'Released',
     icon: <CheckCircle2 className="size-4" aria-hidden />,
     statuses: ['released'],
   },
@@ -88,74 +96,115 @@ const getStepState = (currentStatus: TaskStatus, step: TimelineStep) => {
   return 'upcoming'
 }
 
+const getActiveStepIndex = (status: TaskStatus) => {
+  if (status === 'draft' || status === 'open') return 0
+  if (status === 'funded') return 1
+  if (status === 'accepted') return 2
+  if (status === 'submitted') return 3
+  if (status === 'reviewed') return 4
+  if (status === 'released') return 5
+  if (status === 'disputed' || status === 'cancelled') {
+    return timelineSteps.findIndex((step) => getStepState(status, step) === 'active')
+  }
+  return 0
+}
+
 export const TaskTimeline = ({ status, className }: TaskTimelineProps) => {
+  const activeStepIndex = Math.max(0, getActiveStepIndex(status))
+  const progressPercent =
+    timelineSteps.length > 1
+      ? (activeStepIndex / (timelineSteps.length - 1)) * 100
+      : 0
+
   return (
-    <div className={cn('w-full', className)} role="list" aria-label="Task progress">
-      <div className="relative flex flex-col gap-0 sm:flex-row sm:justify-between">
-        {timelineSteps.map((step, index) => {
-          const state = getStepState(status, step)
-          const isLast = index === timelineSteps.length - 1
+    <GlassPanel className={cn('p-6 sm:p-8', className)} padding="none">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <Heading size="4" className="text-white">
+            Task Progress
+          </Heading>
+          <Text size="2" className="mt-1 text-[var(--text-muted)]">
+            Track each milestone from posting to payment release
+          </Text>
+        </div>
+        <Text size="2" className="text-[var(--text-secondary)]">
+          Step {activeStepIndex + 1} of {timelineSteps.length}
+        </Text>
+      </div>
 
-          return (
-            <div
-              key={step.key}
-              role="listitem"
-              className="relative flex flex-1 flex-row items-start gap-3 sm:flex-col sm:items-center sm:gap-2"
-            >
-              {!isLast && (
-                <div
-                  aria-hidden
-                  className={cn(
-                    'absolute left-[15px] top-8 hidden h-full w-px sm:left-1/2 sm:top-4 sm:block sm:h-px sm:w-full sm:-translate-x-1/2',
-                    state === 'completed' ? 'bg-emerald-500/50' : 'bg-white/10',
-                  )}
-                />
-              )}
+      <div
+        className="relative"
+        role="list"
+        aria-label="Task progress"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-[8%] right-[8%] top-4 hidden h-0.5 bg-white/10 md:block"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-[8%] top-4 hidden h-0.5 bg-emerald-500/50 transition-all duration-500 md:block"
+          style={{ width: `calc(84% * ${progressPercent / 100})` }}
+        />
 
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: index * 0.08 }}
-                className={cn(
-                  'relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-                  state === 'completed' && 'border-emerald-500 bg-emerald-500/20 text-emerald-400',
-                  state === 'active' && 'border-indigo-500 bg-indigo-500/20 text-indigo-400 shadow-lg shadow-indigo-500/20',
-                  state === 'upcoming' && 'border-white/10 bg-white/5 text-white/30',
-                )}
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:grid-cols-6 md:gap-x-2 md:gap-y-0">
+          {timelineSteps.map((step, index) => {
+            const state = getStepState(status, step)
+
+            return (
+              <div
+                key={step.key}
+                role="listitem"
+                className="flex flex-col items-center gap-2 text-center"
               >
-                {state === 'completed' ? (
-                  <CheckCircle2 className="size-4" aria-hidden />
-                ) : state === 'active' ? (
-                  step.icon
-                ) : (
-                  <Circle className="size-3" aria-hidden />
-                )}
-              </motion.div>
-
-              <div className="pb-6 sm:pb-0 sm:text-center">
-                <Text
-                  size="2"
-                  weight={state === 'active' ? 'medium' : 'regular'}
+                <motion.div
+                  initial={{ scale: 0.85, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: index * 0.06 }}
                   className={cn(
-                    state === 'upcoming' ? 'text-white/40' : 'text-white/90',
+                    'relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                    state === 'completed' &&
+                      'border-emerald-500 bg-emerald-500/20 text-emerald-400',
+                    state === 'active' &&
+                      'border-[var(--whop-orange)] bg-[var(--whop-orange)]/15 text-[var(--whop-orange)] shadow-[0_0_20px_rgba(250,70,22,0.35)]',
+                    state === 'upcoming' &&
+                      'border-white/12 bg-white/[0.04] text-white/30',
                   )}
                 >
-                  {step.label}
-                </Text>
-                {state === 'active' && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="mt-1 hidden sm:block"
+                  {state === 'completed' ? (
+                    <CheckCircle2 className="size-4" aria-hidden />
+                  ) : state === 'active' ? (
+                    step.icon
+                  ) : (
+                    <Circle className="size-3" aria-hidden />
+                  )}
+                </motion.div>
+
+                <div className="flex min-h-[2.75rem] flex-col items-center justify-start gap-1 px-1">
+                  <Text
+                    size="1"
+                    weight={state === 'active' ? 'medium' : 'regular'}
+                    className={cn(
+                      'leading-snug',
+                      state === 'upcoming'
+                        ? 'text-[var(--text-muted)]'
+                        : 'text-[var(--text-primary)]',
+                    )}
                   >
-                    <Text size="1" color="gray">In progress</Text>
-                  </motion.div>
-                )}
+                    <span className="md:hidden">{step.shortLabel}</span>
+                    <span className="hidden md:inline">{step.label}</span>
+                  </Text>
+                  {state === 'active' && (
+                    <span className="rounded-full border border-[var(--whop-orange)]/30 bg-[var(--whop-orange)]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--whop-orange)]">
+                      In progress
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
-    </div>
+    </GlassPanel>
   )
 }

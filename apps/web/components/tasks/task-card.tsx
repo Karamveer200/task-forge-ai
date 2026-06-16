@@ -40,15 +40,15 @@ export const TaskCard = ({
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       className={cn('group', className)}
     >
-      <Link href={`/tasks/${task.id}`} className="block">
+      <Link href={`/tasks/${task.id}`} className="block cursor-pointer">
         <Card
           variant="surface"
           size="3"
-          className="relative overflow-hidden border border-white/5 bg-white/[0.03] transition-shadow group-hover:border-white/10 group-hover:shadow-xl group-hover:shadow-indigo-500/5"
+          className="relative overflow-hidden border border-white/5 bg-white/[0.03] transition-shadow group-hover:border-white/10 group-hover:shadow-xl group-hover:shadow-[var(--whop-orange)]/5"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--whop-orange)]/5 via-transparent to-amber-500/5 opacity-0 transition-opacity group-hover:opacity-100"
           />
 
           <div className="relative flex flex-col gap-4 p-1">
@@ -67,7 +67,7 @@ export const TaskCard = ({
                   type="button"
                   onClick={handleWatchlistClick}
                   className={cn(
-                    'rounded-lg p-1.5 transition-colors',
+                    'cursor-pointer rounded-lg p-1.5 transition-colors',
                     watchlisted
                       ? 'text-rose-400 hover:text-rose-300'
                       : 'text-white/30 hover:bg-white/5 hover:text-rose-400',

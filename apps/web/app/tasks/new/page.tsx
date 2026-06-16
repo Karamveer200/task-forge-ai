@@ -40,7 +40,7 @@ export default function NewTaskPage() {
             <button
               type="button"
               onClick={login}
-              className="rounded-lg bg-purple-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-purple-500"
+              className="cursor-pointer rounded-lg bg-[var(--whop-orange)] px-6 py-2.5 text-sm font-medium text-white hover:bg-[var(--whop-orange-hover)]"
             >
               Connect Wallet
             </button>
@@ -50,7 +50,7 @@ export default function NewTaskPage() {
         )}
 
         <div className="mt-6 text-center">
-          <Link href="/dashboard/business" className="text-sm text-white/40 hover:text-white/60">
+          <Link href="/dashboard/business" className="cursor-pointer text-sm text-white/40 hover:text-white/60">
             ← Back to business dashboard
           </Link>
         </div>

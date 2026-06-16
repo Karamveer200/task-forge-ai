@@ -152,4 +152,13 @@ body {
 
 .filter-select-content :where(.fui-SelectItem[data-highlighted]:not([data-disabled])) {
   background-color: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+/* Pointer cursor for interactive frosted-ui controls with hover states */
+.fui-Button:not(:disabled, [data-disabled]),
+.fui-Link,
+.fui-SelectTrigger,
+.fui-SelectItem:not([data-disabled]) {
+  cursor: pointer;
 }

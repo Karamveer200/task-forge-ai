@@ -122,10 +122,10 @@ export const CreateTaskAIForm = ({ onSubmit, className }: CreateTaskAIFormProps)
           </Text>
         </div>
 
-        <Card variant="soft" size="2" className="border border-indigo-500/20 bg-indigo-500/5">
+        <Card variant="soft" size="2" className="border border-[var(--whop-orange)]/20 bg-[var(--whop-orange)]/5">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-indigo-400" aria-hidden />
+              <Sparkles className="size-4 text-[var(--whop-orange)]" aria-hidden />
               <Text size="2" weight="medium" className="text-white">
                 AI Task Builder
               </Text>
@@ -143,7 +143,7 @@ export const CreateTaskAIForm = ({ onSubmit, className }: CreateTaskAIFormProps)
             <Button
               type="button"
               variant="solid"
-              color="indigo"
+              color="orange"
               size="2"
               onClick={handleAIImprove}
               disabled={isImproving}

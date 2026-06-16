@@ -18,11 +18,11 @@ type LiveActivityTickerProps = {
 }
 
 const eventIcons: Record<string, React.ReactNode> = {
-  task_created: <Sparkles className="size-3.5 text-indigo-400" aria-hidden />,
+  task_created: <Sparkles className="size-3.5 text-[var(--whop-orange)]" aria-hidden />,
   task_funded: <Banknote className="size-3.5 text-cyan-400" aria-hidden />,
   task_accepted: <CheckCircle2 className="size-3.5 text-emerald-400" aria-hidden />,
   task_submitted: <FileCheck className="size-3.5 text-amber-400" aria-hidden />,
-  ai_reviewed: <Bot className="size-3.5 text-purple-400" aria-hidden />,
+  ai_reviewed: <Bot className="size-3.5 text-[var(--whop-orange)]" aria-hidden />,
   payment_released: <Banknote className="size-3.5 text-green-400" aria-hidden />,
 }
 

@@ -39,7 +39,7 @@ export const Navbar = ({ role, onOpenCommandPalette }: NavbarProps) => {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors cursor-pointer',
                     isActive
                       ? 'bg-white/10 text-white'
                       : 'text-white/60 hover:bg-white/5 hover:text-white',
@@ -57,7 +57,7 @@ export const Navbar = ({ role, onOpenCommandPalette }: NavbarProps) => {
           {role && (
             <Badge
               variant="soft"
-              color={role === 'business' ? 'purple' : 'cyan'}
+              color={role === 'business' ? 'orange' : 'cyan'}
               size="2"
               className="hidden sm:inline-flex capitalize"
             >
@@ -68,7 +68,7 @@ export const Navbar = ({ role, onOpenCommandPalette }: NavbarProps) => {
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white/80 sm:flex"
+            className="hidden cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white/80 sm:flex"
             aria-label="Open command palette"
           >
             <Command className="size-3.5" aria-hidden />

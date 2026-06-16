@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { usePrivy } from '@privy-io/react-auth'
 import Link from 'next/link'
 import { Heading, Text, Button } from 'frosted-ui'
+import { SignInRequired } from '@/components/auth/sign-in-required'
 import { Search } from 'lucide-react'
 import { AppShell } from '@/components/layout/app-shell'
 import { WorkerDashboard } from '@/components/dashboard/worker-dashboard'
@@ -39,10 +40,7 @@ export default function WorkerDashboardPage() {
   if (!authenticated) {
     return (
       <AppShell>
-        <GlassPanel className="mx-auto max-w-lg p-12 text-center">
-          <Heading size="5" className="mb-3">Sign in required</Heading>
-          <Button onClick={login}>Connect Wallet</Button>
-        </GlassPanel>
+        <SignInRequired onConnect={login} variant="worker" />
       </AppShell>
     )
   }

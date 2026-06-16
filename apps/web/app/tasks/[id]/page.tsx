@@ -152,12 +152,14 @@ export default function TaskDetailPage({ params }: PageProps) {
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-3">
               <StatusPill status={task.status} />
-              <Text size="2" className="text-white/45">{task.category}</Text>
+              <Text size="2" className="text-[var(--text-muted)]">{task.category}</Text>
             </div>
-            <Heading size="8" className="mb-2">{task.title}</Heading>
+            <Heading size="8" className="gradient-text mb-2">{task.title}</Heading>
             {task.business && (
-              <div className="flex items-center gap-2">
-                <Text size="2" className="text-white/50">Posted by {task.business.display_name}</Text>
+              <div className="flex flex-wrap items-center gap-2">
+                <Text size="2" className="text-[var(--text-secondary)]">
+                  Posted by {task.business.display_name}
+                </Text>
                 <TrustScoreBadge score={Number(task.business.trust_score)} size="1" />
               </div>
             )}
@@ -166,23 +168,27 @@ export default function TaskDetailPage({ params }: PageProps) {
             <Text size="6" weight="bold" className="text-emerald-400">
               {task.payout_amount} {task.token_symbol}
             </Text>
-            <Text size="1" className="text-white/40">on {task.chain}</Text>
+            <Text size="1" className="text-[var(--text-muted)]">on {task.chain}</Text>
           </div>
         </div>
 
+        <TaskTimeline status={task.status} className="mb-8" />
+
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="flex flex-col gap-6 lg:col-span-2">
-            <GlassPanel className="p-6">
-              <Heading size="4" className="mb-3">Description</Heading>
-              <Text size="3" className="text-white/70 whitespace-pre-wrap">{task.description}</Text>
+            <GlassPanel className="p-6" padding="none">
+              <Heading size="4" className="mb-3 text-white">Description</Heading>
+              <Text size="3" className="whitespace-pre-wrap text-[var(--text-secondary)]">
+                {task.description}
+              </Text>
             </GlassPanel>
 
-            <GlassPanel className="p-6">
-              <Heading size="4" className="mb-3">Acceptance Criteria</Heading>
+            <GlassPanel className="p-6" padding="none">
+              <Heading size="4" className="mb-3 text-white">Acceptance Criteria</Heading>
               <ul className="flex flex-col gap-2">
                 {criteria.map((c, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-white/65">
-                    <span className="mt-1 size-1.5 shrink-0 rounded-full bg-purple-400" />
+                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
+                    <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[var(--whop-orange)]" />
                     {typeof c === 'string' ? c : JSON.stringify(c)}
                   </li>
                 ))}
@@ -225,7 +231,7 @@ export default function TaskDetailPage({ params }: PageProps) {
                     href={submission.submission_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 block text-sm text-purple-400 hover:underline"
+                    className="mt-2 block cursor-pointer text-sm text-[var(--whop-orange)] hover:underline"
                   >
                     View submission →
                   </a>
@@ -247,8 +253,6 @@ export default function TaskDetailPage({ params }: PageProps) {
           </div>
 
           <div className="flex flex-col gap-6">
-            <TaskTimeline status={task.status} />
-
             <EscrowStatusCard
               amount={Number(task.payout_amount)}
               tokenSymbol={task.token_symbol}

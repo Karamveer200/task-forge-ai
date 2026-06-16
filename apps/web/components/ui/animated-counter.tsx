@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { motion, useSpring, useTransform } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 type AnimatedCounterProps = {
@@ -14,51 +13,70 @@ type AnimatedCounterProps = {
   size?: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
 }
 
+const sizeClass: Record<string, string> = {
+  '1': 'text-xs',
+  '2': 'text-sm',
+  '3': 'text-base',
+  '4': 'text-lg',
+  '5': 'text-xl',
+  '6': 'text-2xl',
+  '7': 'text-3xl',
+  '8': 'text-4xl',
+  '9': 'text-5xl',
+}
+
+const formatValue = (amount: number, decimals: number) =>
+  decimals > 0 ? amount.toFixed(decimals) : String(Math.round(amount))
+
 export const AnimatedCounter = ({
   value,
-  duration = 1.2,
+  duration = 2,
   decimals = 0,
   prefix = '',
   suffix = '',
   className,
   size = '5',
 }: AnimatedCounterProps) => {
-  const spring = useSpring(0, { duration: duration * 1000, bounce: 0 })
-  const display = useTransform(spring, (latest) =>
-    `${prefix}${latest.toFixed(decimals)}${suffix}`,
-  )
-  const ref = useRef<HTMLSpanElement>(null)
+  const [displayValue, setDisplayValue] = useState(0)
 
   useEffect(() => {
-    spring.set(value)
-  }, [spring, value])
+    if (value === 0) {
+      setDisplayValue(0)
+      return
+    }
 
-  useEffect(() => {
-    const unsubscribe = display.on('change', (latest) => {
-      if (ref.current) ref.current.textContent = latest
-    })
-    return unsubscribe
-  }, [display])
+    let frameId = 0
+    const start = performance.now()
+    const durationMs = duration * 1000
 
-  const sizeClass: Record<string, string> = {
-    '1': 'text-xs',
-    '2': 'text-sm',
-    '3': 'text-base',
-    '4': 'text-lg',
-    '5': 'text-xl',
-    '6': 'text-2xl',
-    '7': 'text-3xl',
-    '8': 'text-4xl',
-    '9': 'text-5xl',
-  }
+    setDisplayValue(0)
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / durationMs, 1)
+      const next =
+        decimals > 0
+          ? progress * value
+          : Math.floor(progress * value)
+
+      setDisplayValue(progress >= 1 ? value : next)
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick)
+      }
+    }
+
+    frameId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frameId)
+  }, [value, duration, decimals])
 
   return (
     <span
-      ref={ref}
       className={cn('font-bold tabular-nums text-white', sizeClass[size], className)}
       aria-live="polite"
     >
-      {prefix}{value.toFixed(decimals)}{suffix}
+      {prefix}
+      {formatValue(displayValue, decimals)}
+      {suffix}
     </span>
   )
 }

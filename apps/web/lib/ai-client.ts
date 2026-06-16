@@ -2,43 +2,48 @@ export class AIServiceError extends Error {
   constructor(
     message: string,
     public status: number,
-    public body?: unknown
+    public body?: unknown,
   ) {
-    super(message)
-    this.name = 'AIServiceError'
+    super(message);
+    this.name = "AIServiceError";
   }
 }
 
 export const callAIService = async <T>(
   path: string,
-  body: Record<string, unknown>
+  body: Record<string, unknown>,
 ): Promise<T> => {
-  const baseUrl = process.env.AI_SERVICE_URL
-  const secret = process.env.AI_SERVICE_SECRET
+  const baseUrl = process.env.AI_SERVICE_URL;
+  const secret = process.env.AI_SERVICE_SECRET;
+
+  console.log("secret", secret);
+  console.log("baseUrl", baseUrl);
+  console.log("body", body);
 
   if (!baseUrl || !secret) {
-    throw new Error('Missing AI_SERVICE_URL or AI_SERVICE_SECRET')
+    throw new Error("Missing AI_SERVICE_URL or AI_SERVICE_SECRET");
   }
 
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+
   const response = await fetch(`${baseUrl}${normalizedPath}`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'x-ai-service-secret': secret,
+      "Content-Type": "application/json",
+      "x-ai-service-secret": secret,
     },
     body: JSON.stringify(body),
-  })
+  });
 
-  const payload = await response.json().catch(() => null)
+  const payload = await response.json().catch(() => null);
 
   if (!response.ok) {
     const message =
-      payload && typeof payload === 'object' && 'error' in payload
+      payload && typeof payload === "object" && "error" in payload
         ? String((payload as { error: unknown }).error)
-        : `AI service request failed (${response.status})`
-    throw new AIServiceError(message, response.status, payload)
+        : `AI service request failed (${response.status})`;
+    throw new AIServiceError(message, response.status, payload);
   }
 
-  return payload as T
-}
+  return payload as T;
+};

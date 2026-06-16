@@ -1,8 +1,9 @@
 'use client'
 
-import { Badge, Card, Heading, Text } from 'frosted-ui'
+import { Badge, Heading, Text } from 'frosted-ui'
 import { Lock, Shield } from 'lucide-react'
 import type { PaymentStatus } from '@taskforge/shared'
+import { GlassPanel } from '@/components/ui/glass-panel'
 import { StatusPill } from '@/components/ui/status-pill'
 import { TxLink } from '@/components/ui/tx-link'
 import { formatUsd } from '@/lib/utils'
@@ -28,66 +29,85 @@ export const EscrowStatusCard = ({
   const isEscrowed = status === 'escrowed' || status === 'release_pending'
 
   return (
-    <Card
-      variant="surface"
-      size="3"
+    <GlassPanel
       className={cn(
-        'border border-white/5 bg-white/[0.03]',
-        isEscrowed && 'border-cyan-500/20',
+        'p-6',
+        isEscrowed && 'ring-1 ring-cyan-500/20',
+        !isEscrowed && 'ring-1 ring-[var(--whop-orange)]/10',
         className,
       )}
+      padding="none"
     >
-      <div className="flex flex-col gap-4 p-1">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-cyan-500/10">
+      <div className="flex flex-col gap-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex min-w-0 items-start gap-3">
+            <div
+              className={cn(
+                'flex size-10 shrink-0 items-center justify-center rounded-lg',
+                isEscrowed
+                  ? 'bg-cyan-500/10'
+                  : 'bg-[var(--whop-orange)]/10',
+              )}
+            >
               {isEscrowed ? (
                 <Lock className="size-4 text-cyan-400" aria-hidden />
               ) : (
-                <Shield className="size-4 text-white/50" aria-hidden />
+                <Shield className="size-4 text-[var(--whop-orange)]" aria-hidden />
               )}
             </div>
-            <div>
+            <div className="min-w-0 space-y-1">
               <Heading size="3" className="text-white">
                 Escrow Status
               </Heading>
-              <Text size="1" color="gray">
+              <Text size="1" className="text-[var(--text-muted)]">
                 On-chain payment protection
               </Text>
             </div>
           </div>
-          <StatusPill status={status} />
+          <StatusPill status={status} className="shrink-0" />
         </div>
 
-        <div className="rounded-xl bg-white/[0.03] p-4">
-          <Text size="1" color="gray" className="uppercase tracking-wider">
+        <div className="flex flex-col gap-2 rounded-xl border border-white/6 bg-white/[0.03] p-4">
+          <Text
+            size="1"
+            className="block uppercase tracking-wider text-[var(--text-muted)]"
+          >
             Amount Locked
           </Text>
-          <Text size="6" weight="bold" className="mt-1 text-emerald-400">
+          <Text size="6" weight="bold" className="block text-emerald-400">
             {formatUsd(amount, tokenSymbol)}
           </Text>
         </div>
 
         {escrowTxHash && (
-          <div className="flex flex-col gap-1">
-            <Text size="1" color="gray">Escrow Transaction</Text>
+          <div className="flex flex-col gap-1.5">
+            <Text size="1" className="text-[var(--text-muted)]">
+              Escrow Transaction
+            </Text>
             <TxLink hash={escrowTxHash} />
           </div>
         )}
 
         {releaseTxHash && (
-          <div className="flex flex-col gap-1">
-            <Text size="1" color="gray">Release Transaction</Text>
+          <div className="flex flex-col gap-1.5">
+            <Text size="1" className="text-[var(--text-muted)]">
+              Release Transaction
+            </Text>
             <TxLink hash={releaseTxHash} />
           </div>
         )}
 
         {!escrowTxHash && status === 'pending_escrow' && (
-          <Badge variant="soft" color="warning" size="2">
+          <Badge
+            variant="soft"
+            color="orange"
+            size="2"
+            className="w-full justify-center px-3 py-2"
+          >
             Awaiting escrow funding
           </Badge>
         )}
       </div>
-    </Card>
+    </GlassPanel>
   )
 }

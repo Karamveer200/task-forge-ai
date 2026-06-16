@@ -70,8 +70,8 @@ export const WorkerDashboard = ({
         </GlassPanel>
         <GlassPanel padding="md">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-indigo-500/10">
-              <Briefcase className="size-5 text-indigo-400" aria-hidden />
+            <div className="flex size-10 items-center justify-center rounded-lg bg-[var(--whop-orange)]/10">
+              <Briefcase className="size-5 text-[var(--whop-orange)]" aria-hidden />
             </div>
             <div>
               <Text size="1" color="gray" className="uppercase tracking-wider">
@@ -135,7 +135,7 @@ export const WorkerDashboard = ({
                 <EmptyState.Actions>
                   <Link
                     href="/marketplace"
-                    className="inline-flex rounded-lg bg-cyan-500/20 px-4 py-2 text-sm text-cyan-300 transition-colors hover:bg-cyan-500/30"
+                    className="inline-flex cursor-pointer rounded-lg bg-cyan-500/20 px-4 py-2 text-sm text-cyan-300 transition-colors hover:bg-cyan-500/30"
                   >
                     Browse Marketplace
                   </Link>

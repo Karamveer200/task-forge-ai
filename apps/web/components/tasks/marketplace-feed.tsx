@@ -53,7 +53,7 @@ export const MarketplaceFeed = ({
               <button
                 type="button"
                 onClick={onRefresh}
-                className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/15"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/15"
               >
                 <RefreshCw className="size-4" aria-hidden />
                 Refresh

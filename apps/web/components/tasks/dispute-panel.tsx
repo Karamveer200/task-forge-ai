@@ -118,9 +118,9 @@ export const DisputePanel = ({
           </div>
 
           {summary && (
-            <Card variant="soft" size="2" className="border border-indigo-500/20 bg-indigo-500/5">
+            <Card variant="soft" size="2" className="border border-[var(--whop-orange)]/20 bg-[var(--whop-orange)]/5">
               <div className="flex items-start gap-2">
-                <Bot className="mt-0.5 size-4 shrink-0 text-indigo-400" aria-hidden />
+                <Bot className="mt-0.5 size-4 shrink-0 text-[var(--whop-orange)]" aria-hidden />
                 <div>
                   <Text size="2" weight="medium" className="text-white">
                     AI Dispute Summary

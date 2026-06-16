@@ -13,7 +13,7 @@ const statusConfig: Record<
   draft: { label: 'Draft', color: 'gray' },
   open: { label: 'Open', color: 'blue' },
   funded: { label: 'Funded', color: 'cyan' },
-  accepted: { label: 'Accepted', color: 'purple' },
+  accepted: { label: 'Accepted', color: 'orange' },
   submitted: { label: 'Submitted', color: 'amber' },
   reviewed: { label: 'Reviewed', color: 'jade' },
   released: { label: 'Released', color: 'success' },

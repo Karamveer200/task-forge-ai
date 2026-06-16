@@ -17,7 +17,7 @@ export default function MarketplacePage() {
 
   return (
     <AppShell showTicker>
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-10">
           <Heading size="8" className="gradient-text mb-2">
             Marketplace
@@ -27,7 +27,7 @@ export default function MarketplacePage() {
           </Text>
         </div>
 
-        <GlassPanel className="mb-8" padding="lg">
+        <GlassPanel className="mb-8 w-full" padding="lg">
           <div className="marketplace-filters flex flex-wrap items-end gap-x-5 gap-y-5 sm:gap-x-6">
             <div className="flex items-center gap-2 pb-2 text-white/60">
               <Filter className="size-4" aria-hidden />
@@ -146,7 +146,7 @@ export default function MarketplacePage() {
                   sideOffset={8}
                   className="filter-select-content"
                 >
-                  <Select.Item value="All">All</Select.Item>
+                  <Select.Item value="all">All</Select.Item>
                   <Select.Item value="verified">Verified (60+)</Select.Item>
                   <Select.Item value="top">Top rated (80+)</Select.Item>
                 </Select.Content>
@@ -155,45 +155,47 @@ export default function MarketplacePage() {
           </div>
         </GlassPanel>
 
-        {isLoading && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <SkeletonCard key={i} />
-            ))}
-          </div>
-        )}
+        <div className="w-full">
+          {isLoading && (
+            <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <SkeletonCard key={i} />
+              ))}
+            </div>
+          )}
 
-        {isError && (
-          <GlassPanel className="p-12 text-center">
-            <Text size="4" className="text-white/60">
-              Unable to load tasks. Check your Supabase connection.
-            </Text>
-          </GlassPanel>
-        )}
+          {isError && (
+            <GlassPanel className="w-full p-12 text-center">
+              <Text size="4" className="text-white/60">
+                Unable to load tasks. Check your Supabase connection.
+              </Text>
+            </GlassPanel>
+          )}
 
-        {!isLoading && !isError && tasks.length === 0 && (
-          <GlassPanel className="p-12 text-center">
-            <Heading size="5" className="mb-2">
-              No tasks match your filters
-            </Heading>
-            <Text size="3" className="text-white/50">
-              Try adjusting filters or check back soon.
-            </Text>
-          </GlassPanel>
-        )}
+          {!isLoading && !isError && tasks.length === 0 && (
+            <GlassPanel className="w-full p-12 text-center">
+              <Heading size="5" className="mb-2">
+                No tasks match your filters
+              </Heading>
+              <Text size="3" className="text-white/50">
+                Try adjusting filters or check back soon.
+              </Text>
+            </GlassPanel>
+          )}
 
-        {!isLoading && tasks.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tasks.map((task) => (
-              <TaskCard
-                key={task.id}
-                task={task}
-                isWatchlisted={watchlist.has(task.id)}
-                onWatchlistToggle={() => toggleWatchlist(task.id)}
-              />
-            ))}
-          </div>
-        )}
+          {!isLoading && tasks.length > 0 && (
+            <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {tasks.map((task) => (
+                <TaskCard
+                  key={task.id}
+                  task={task}
+                  isWatchlisted={watchlist.has(task.id)}
+                  onWatchlistToggle={() => toggleWatchlist(task.id)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </AppShell>
   );

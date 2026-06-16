@@ -38,9 +38,9 @@ const accentStyles: Record<
     value: 'text-amber-400',
   },
   purple: {
-    icon: 'bg-violet-500/10 text-violet-400',
-    ring: 'ring-violet-500/15',
-    value: 'text-violet-400',
+    icon: 'bg-[var(--whop-orange)]/10 text-[var(--whop-orange)]',
+    ring: 'ring-[var(--whop-orange)]/15',
+    value: 'text-[var(--whop-orange)]',
   },
   default: {
     icon: 'bg-white/5 text-white/70',

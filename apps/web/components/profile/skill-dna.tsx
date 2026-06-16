@@ -84,7 +84,7 @@ export const SkillDNA = ({ skills, className, compact = false }: SkillDNAProps) 
                     {Math.round(skill.score)} · {skill.completed_tasks_count} tasks
                   </Text>
                 </div>
-                <Progress value={skill.score} max={100} size="1" color="indigo" />
+                <Progress value={skill.score} max={100} size="1" color="orange" />
               </div>
             ))}
           </div>

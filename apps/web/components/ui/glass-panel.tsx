@@ -29,7 +29,7 @@ export const GlassPanel = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
       className={cn(
-        'relative overflow-hidden rounded-2xl',
+        'relative w-full overflow-hidden rounded-2xl',
         paddingMap[padding],
         className,
       )}
@@ -40,7 +40,7 @@ export const GlassPanel = ({
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-2xl p-px"
           style={{
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 50%, rgba(99,102,241,0.25) 100%)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 50%, rgba(250,70,22,0.22) 100%)',
           }}
         >
           <div className="h-full w-full rounded-[calc(1rem-1px)] bg-[#0d0d12]/80 backdrop-blur-xl" />
