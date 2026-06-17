@@ -207,6 +207,7 @@ export default function TaskDetailPage({ params }: PageProps) {
               <Heading size="4" className="mb-3 pb-3 text-white">
                 Acceptance Criteria
               </Heading>
+
               <ul className="flex flex-col gap-2 mt-3">
                 {criteria.map((c, i) => (
                   <li
@@ -254,9 +255,11 @@ export default function TaskDetailPage({ params }: PageProps) {
                 <Heading size="4" className="mb-3">
                   Worker Submission
                 </Heading>
+
                 <Text size="3" className="text-white/70">
                   {submission.submission_text}
                 </Text>
+
                 {submission.submission_url && (
                   <a
                     href={submission.submission_url}

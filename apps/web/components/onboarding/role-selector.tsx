@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Dialog, Heading, Text } from 'frosted-ui'
-import { Briefcase, Building2 } from 'lucide-react'
+import { Briefcase, Building2, Loader2 } from 'lucide-react'
 import type { UserRole } from '@taskforge/shared'
 import { APP_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
@@ -146,14 +146,22 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
             onClick={handleConfirm}
             disabled={!selected || isSubmitting}
             aria-disabled={!selected || isSubmitting}
+            aria-busy={isSubmitting}
             className={cn(
-              'rounded-lg px-6 py-2.5 text-sm font-medium transition-colors',
+              'inline-flex items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium transition-colors',
               selected
                 ? 'cursor-pointer bg-[var(--whop-orange)] text-white hover:bg-[var(--whop-orange-hover)]'
                 : 'cursor-not-allowed bg-white/10 text-white/40',
             )}
           >
-            {isSubmitting ? 'Saving…' : 'Continue'}
+            {isSubmitting ? (
+              <>
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+                Saving…
+              </>
+            ) : (
+              'Continue'
+            )}
           </button>
         </div>
       </Dialog.Content>
