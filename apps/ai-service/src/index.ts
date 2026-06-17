@@ -1,19 +1,8 @@
 import 'dotenv/config'
-import express from 'express'
-import cors from 'cors'
-import { aiRouter } from './routes/ai.js'
+import { createApp } from './app.js'
 
-const app = express()
+const app = createApp()
 const PORT = Number(process.env.PORT) || 4001
-
-app.use(cors())
-app.use(express.json())
-
-app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'taskforge-ai-service' })
-})
-
-app.use('/', aiRouter)
 
 app.listen(PORT, () => {
   console.log(`Whopper AI Service running on http://localhost:${PORT}`)

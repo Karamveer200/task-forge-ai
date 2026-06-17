@@ -68,7 +68,9 @@ export const createTaskSchema = z.object({
 })
 
 export const fundTaskSchema = z.object({
-  escrow_tx_hash: z.string().min(10),
+  escrow_tx_hash: z
+    .string()
+    .regex(/^0x[a-fA-F0-9]{64}$/, 'Invalid transaction hash'),
 })
 
 export const submitTaskSchema = z.object({

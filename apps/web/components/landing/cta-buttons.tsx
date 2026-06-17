@@ -19,13 +19,13 @@ export const CtaButtons = ({
   <div className={cn('flex flex-wrap gap-3', className)}>
     <Link
       href={primaryHref}
-      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-[#FA4616] px-6 text-sm font-medium text-white transition-colors hover:bg-[#FF5C2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FA4616]"
+      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-[var(--whop-orange)] px-6 text-sm font-medium text-white shadow-[0_0_24px_rgba(250,70,22,0.25)] transition-colors hover:bg-[var(--whop-orange-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--whop-orange)]"
     >
       {primaryLabel}
     </Link>
     <Link
       href={secondaryHref}
-      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-6 text-sm font-medium text-[#eeeeee] backdrop-blur-xl transition-colors hover:border-[#FA4616]/30 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FA4616]"
+      className="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-[#0d0d12]/60 px-6 text-sm font-medium text-[var(--text-primary)] backdrop-blur-xl transition-colors hover:border-[var(--whop-orange)]/30 hover:bg-[#0d0d12]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--whop-orange)]"
     >
       {secondaryLabel}
     </Link>

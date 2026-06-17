@@ -2,9 +2,14 @@ import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 import { AuthError } from '@/server/auth'
 import { AIServiceError } from '@/lib/ai-client'
+import { EscrowVerificationError } from '@/server/escrow-verification'
 
 export const handleApiError = (error: unknown) => {
   if (error instanceof AuthError) {
+    return NextResponse.json({ error: error.message }, { status: error.status })
+  }
+
+  if (error instanceof EscrowVerificationError) {
     return NextResponse.json({ error: error.message }, { status: error.status })
   }
 

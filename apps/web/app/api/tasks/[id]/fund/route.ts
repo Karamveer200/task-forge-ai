@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server'
 import { fundTaskSchema } from '@taskforge/shared'
 import { handleApiError, parseJsonBody } from '@/server/api-utils'
 import { requireBusinessProfile } from '@/server/auth'
+import {
+  EscrowVerificationError,
+  verifyEscrowFundingTx,
+} from '@/server/escrow-verification'
 import { createTaskEvent, getTaskById, updateTaskStatus } from '@/server/tasks'
 import { createServerClient } from '@/lib/supabase/server'
 
@@ -28,11 +32,56 @@ export const POST = async (request: Request, context: RouteContext) => {
     if (!['draft', 'open'].includes(task.status)) {
       return NextResponse.json(
         { error: `Task cannot be funded from status "${task.status}"` },
-        { status: 400 }
+        { status: 400 },
+      )
+    }
+
+    const usdcContractAddress =
+      process.env.NEXT_PUBLIC_USDC_CONTRACT_ADDRESS?.trim()
+
+    if (!usdcContractAddress) {
+      return NextResponse.json(
+        { error: 'USDC contract is not configured on the server' },
+        { status: 503 },
       )
     }
 
     const supabase = createServerClient()
+
+    const { data: existingPayment } = await supabase
+      .from('payments')
+      .select('id')
+      .eq('escrow_tx_hash', input.escrow_tx_hash)
+      .maybeSingle()
+
+    if (existingPayment) {
+      return NextResponse.json(
+        { error: 'This transaction hash has already been used' },
+        { status: 400 },
+      )
+    }
+
+    const { data: existingTask } = await supabase
+      .from('tasks')
+      .select('id')
+      .eq('escrow_tx_hash', input.escrow_tx_hash)
+      .neq('id', taskId)
+      .maybeSingle()
+
+    if (existingTask) {
+      return NextResponse.json(
+        { error: 'This transaction hash has already been used for another task' },
+        { status: 400 },
+      )
+    }
+
+    const verification = await verifyEscrowFundingTx({
+      txHash: input.escrow_tx_hash,
+      expectedAmount: task.payout_amount,
+      tokenSymbol: task.token_symbol,
+      chain: task.chain,
+      usdcContractAddress,
+    })
 
     await updateTaskStatus(taskId, 'funded', {
       escrow_tx_hash: input.escrow_tx_hash,
@@ -63,6 +112,9 @@ export const POST = async (request: Request, context: RouteContext) => {
       metadata: {
         escrow_tx_hash: input.escrow_tx_hash,
         amount: task.payout_amount,
+        sender: verification.from,
+        confirmations: verification.confirmations,
+        block_number: verification.blockNumber.toString(),
       },
     })
 
@@ -74,6 +126,10 @@ export const POST = async (request: Request, context: RouteContext) => {
 
     return NextResponse.json({ task: updatedTask, payment })
   } catch (error) {
+    if (error instanceof EscrowVerificationError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
+
     return handleApiError(error)
   }
 }

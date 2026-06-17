@@ -2,11 +2,11 @@ import OpenAI from "openai";
 import type {
   AIReviewResponse,
   AITaskBuilderResponse,
-} from "@taskforge/shared";
+} from "@taskforge/shared/node";
 import {
   aiReviewResponseSchema,
   aiTaskBuilderResponseSchema,
-} from "@taskforge/shared";
+} from "@taskforge/shared/node";
 import { getSupabase } from "../lib/supabase.js";
 
 const getOpenAI = (): OpenAI | null => {

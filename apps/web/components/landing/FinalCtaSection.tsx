@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { LandingBackground } from '@/components/landing/landing-background'
 import { GlassCard } from '@/components/landing/glass-card'
 import { CtaButtons } from '@/components/landing/cta-buttons'
-import { glassPanelClass } from '@/lib/landing/tokens'
-import { cn } from '@/lib/utils'
+import { LandingGlassPanel } from '@/components/landing/landing-glass-panel'
 
 type Particle = {
   x: number
@@ -53,8 +53,7 @@ export const FinalCtaSection = () => {
       const w = window.innerWidth
       const h = window.innerHeight
 
-      ctx.fillStyle = '#0a0a0a'
-      ctx.fillRect(0, 0, w, h)
+      ctx.clearRect(0, 0, w, h)
 
       for (const p of particles) {
         p.y -= p.speed
@@ -84,29 +83,28 @@ export const FinalCtaSection = () => {
     <section
       ref={sectionRef}
       aria-labelledby="final-cta-heading"
-      className="relative min-h-screen overflow-hidden border-t border-white/5 bg-[#0a0a0a]"
+      className="relative min-h-screen overflow-hidden border-t border-white/5"
     >
-      <canvas ref={canvasRef} className="absolute inset-0 size-full" aria-hidden />
+      <LandingBackground />
+      <canvas ref={canvasRef} className="absolute inset-0 size-full opacity-60" aria-hidden />
 
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 py-24 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className={cn(
-            glassPanelClass,
-            'flex max-w-4xl flex-col items-center gap-8 px-8 py-14 text-center sm:px-14 sm:py-16',
-          )}
+          className="w-full max-w-4xl"
         >
+          <LandingGlassPanel className="flex flex-col items-center gap-8 px-8 py-14 text-center sm:px-14 sm:py-16">
           <h2
             id="final-cta-heading"
-            className="text-4xl font-semibold leading-[1.1] tracking-tight text-[#eeeeee] sm:text-5xl lg:text-6xl"
+            className="text-4xl font-semibold leading-[1.1] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
           >
             <span className="block">The future of entrepreneurship</span>
-            <span className="mt-2 block text-[#b4b4b4]">already exists.</span>
+            <span className="mt-2 block text-[var(--text-secondary)]">already exists.</span>
           </h2>
 
-          <p className="max-w-md text-lg leading-relaxed text-[#b4b4b4]">
+          <p className="max-w-md text-lg leading-relaxed text-[var(--text-secondary)]">
             Start earning.
             <br />
             Build a reputation.
@@ -127,13 +125,14 @@ export const FinalCtaSection = () => {
               { label: 'AI score', value: '98.4' },
             ].map((stat) => (
               <GlassCard key={stat.label} padding="sm">
-                <p className="text-xs text-[#7b7b7b]">{stat.label}</p>
-                <p className="mt-1 text-base font-semibold tabular-nums text-[#eeeeee]">
+                <p className="text-xs text-[var(--text-muted)]">{stat.label}</p>
+                <p className="mt-1 text-base font-semibold tabular-nums text-[var(--text-primary)]">
                   {stat.value}
                 </p>
               </GlassCard>
             ))}
           </div>
+          </LandingGlassPanel>
         </motion.div>
       </div>
     </section>

@@ -272,6 +272,10 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Content size="3" className="command-palette max-w-lg overflow-hidden p-0">
+        <Dialog.Title className="sr-only">Command palette</Dialog.Title>
+        <Dialog.Description className="sr-only">
+          Search tasks, businesses, and navigation commands
+        </Dialog.Description>
         <div
           className={cn(
             'flex w-full items-center gap-3 border-b border-white/12 bg-[var(--bg-secondary)] px-4 py-4 transition-[border-color,box-shadow]',

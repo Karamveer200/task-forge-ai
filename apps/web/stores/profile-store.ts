@@ -1,19 +1,26 @@
-import { create } from 'zustand'
-import type { Profile, UserRole } from '@taskforge/shared'
+import { create } from "zustand";
+import type { Profile, UserRole } from "@taskforge/shared";
 
 interface ProfileState {
-  activeProfile: Profile | null
-  selectedRole: UserRole | null
-  setProfile: (profile: Profile) => void
-  setRole: (role: UserRole) => void
-  clearProfile: () => void
+  activeProfile: Profile | null;
+  selectedRole: UserRole | null;
+  isLoading: boolean;
+  setProfile: (profile: Profile) => void;
+  setRole: (role: UserRole) => void;
+  setIsLoading: (isLoading: boolean) => void;
+  clearProfile: () => void;
 }
 
 export const useProfileStore = create<ProfileState>((set) => ({
   activeProfile: null,
   selectedRole: null,
+  isLoading: true,
   setProfile: (profile) =>
-    set({ activeProfile: profile, selectedRole: profile.role }),
+    set({
+      activeProfile: profile,
+      selectedRole: profile.role,
+      isLoading: false,
+    }),
   setRole: (role) =>
     set((state) => ({
       selectedRole: role,
@@ -21,5 +28,7 @@ export const useProfileStore = create<ProfileState>((set) => ({
         ? { ...state.activeProfile, role }
         : null,
     })),
-  clearProfile: () => set({ activeProfile: null, selectedRole: null }),
-}))
+  setIsLoading: (isLoading) => set({ isLoading }),
+  clearProfile: () =>
+    set({ activeProfile: null, selectedRole: null, isLoading: false }),
+}));

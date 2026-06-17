@@ -12,6 +12,7 @@ export const useSyncProfile = () => {
   const setProfile = useProfileStore((state) => state.setProfile)
   const setRole = useProfileStore((state) => state.setRole)
   const clearProfile = useProfileStore((state) => state.clearProfile)
+  const setIsLoading = useProfileStore((state) => state.setIsLoading)
 
   const syncProfile = useCallback(
     async (input?: SyncProfileInput) => {
@@ -40,10 +41,13 @@ export const useSyncProfile = () => {
       return
     }
 
-    void syncProfile().catch(() => {
-      // Profile sync is retried on next auth state change
-    })
-  }, [ready, authenticated, clearProfile, syncProfile])
+    setIsLoading(true)
+    void syncProfile()
+      .catch(() => {
+        // Profile sync is retried on next auth state change
+      })
+      .finally(() => setIsLoading(false))
+  }, [ready, authenticated, clearProfile, syncProfile, setIsLoading])
 
   return { syncProfile }
 }

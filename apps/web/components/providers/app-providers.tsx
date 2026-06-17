@@ -6,6 +6,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Theme } from "frosted-ui";
 import { Toaster } from "sonner";
 import { ProfileSync } from "@/hooks/use-profile";
+import {
+  AccessibilityProvider,
+  LiveAnnouncerProvider,
+  RouteAnnouncer,
+  SkipLink,
+} from "@/components/a11y";
 
 const PrivyAuthProvider = dynamic(
   () =>
@@ -44,10 +50,16 @@ export const AppProviders = ({ children }: AppProvidersProps) => {
   return (
     <QueryClientProvider client={queryClient}>
       <Theme appearance="dark" accentColor="orange" grayColor="gray" hasBackground={false}>
-        <PrivyAuthProvider>
-          <ProfileSync />
-          {children}
-        </PrivyAuthProvider>
+        <LiveAnnouncerProvider>
+          <AccessibilityProvider>
+            <SkipLink />
+            <RouteAnnouncer />
+            <PrivyAuthProvider>
+              <ProfileSync />
+              {children}
+            </PrivyAuthProvider>
+          </AccessibilityProvider>
+        </LiveAnnouncerProvider>
         <Toaster theme="dark" position="bottom-right" richColors closeButton />
       </Theme>
     </QueryClientProvider>

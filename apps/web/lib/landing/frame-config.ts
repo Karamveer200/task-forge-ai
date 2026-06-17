@@ -9,7 +9,7 @@ export const HERO_COPY_STAGES = [
   {
     start: 0,
     end: 0.15,
-    label: 'TASKFORGE AI',
+    label: 'WHOPPER',
     headline: 'The operating system for earning online.',
     pillars: [
       'Businesses create tasks.',

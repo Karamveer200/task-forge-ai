@@ -28,6 +28,12 @@ export const CHAINS = [
   },
 ] as const
 
+export const ESCROW_WALLET_ADDRESS =
+  process.env.NEXT_PUBLIC_ESCROW_WALLET_ADDRESS?.trim() ?? ''
+
+export const isEscrowWalletConfigured = (): boolean =>
+  /^0x[a-fA-F0-9]{40}$/.test(ESCROW_WALLET_ADDRESS)
+
 export const STATUS_COLORS: Record<TaskStatus, string> = {
   draft: 'bg-zinc-500/20 text-zinc-300 border-zinc-500/30',
   open: 'bg-blue-500/20 text-blue-300 border-blue-500/30',

@@ -5,6 +5,8 @@ import { motion, useInView } from 'framer-motion'
 import { ArrowDown, Building2, Lock, Wallet } from 'lucide-react'
 import { GlassCard } from '@/components/landing/glass-card'
 import { SectionLabel } from '@/components/landing/section-label'
+import { glassSectionClass } from '@/lib/landing/tokens'
+import { cn } from '@/lib/utils'
 
 const FLOW_STEPS = [
   { icon: Building2, label: 'Business Wallet', amount: '$500.00' },
@@ -35,19 +37,19 @@ export const CryptoPaymentsSection = () => {
     <section
       ref={ref}
       aria-labelledby="crypto-heading"
-      className="border-t border-white/5 bg-[#0a0a0a] px-4 py-24 sm:px-8 lg:px-16 lg:py-32"
+      className="relative px-4 py-24 sm:px-8 lg:px-16 lg:py-32"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className={cn(glassSectionClass, 'relative z-10 mx-auto max-w-4xl')}>
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="mb-16 text-center"
+          className="mb-12 text-center"
         >
           <SectionLabel className="mb-5">Crypto payments</SectionLabel>
           <h2
             id="crypto-heading"
-            className="text-3xl font-semibold tracking-tight text-[#eeeeee] sm:text-4xl lg:text-5xl"
+            className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl"
           >
             Internet-native payouts.
           </h2>
@@ -63,12 +65,12 @@ export const CryptoPaymentsSection = () => {
               >
                 <GlassCard padding="lg" className="w-full">
                   <div className="flex items-center gap-4">
-                    <div className="flex size-12 items-center justify-center rounded-xl border border-[#FA4616]/25 bg-[#FA4616]/10">
-                      <step.icon className="size-5 text-[#FA4616]" aria-hidden />
+                    <div className="flex size-12 items-center justify-center rounded-xl border border-[var(--whop-orange)]/25 bg-[var(--whop-orange)]/10">
+                      <step.icon className="size-5 text-[var(--whop-orange)]" aria-hidden />
                     </div>
                     <div className="text-left">
-                      <p className="text-sm text-[#7b7b7b]">{step.label}</p>
-                      <p className="text-xl font-semibold tabular-nums text-[#eeeeee]">
+                      <p className="text-sm text-[var(--text-muted)]">{step.label}</p>
+                      <p className="text-xl font-semibold tabular-nums text-[var(--text-primary)]">
                         {step.amount}
                       </p>
                     </div>
@@ -82,7 +84,7 @@ export const CryptoPaymentsSection = () => {
                   animate={isInView ? { opacity: 1 } : {}}
                   transition={{ delay: 0.3 + i * 0.4 }}
                 >
-                  <ArrowDown className="size-5 text-[#FA4616]/60" aria-hidden />
+                  <ArrowDown className="size-5 text-[var(--whop-orange)]/60" aria-hidden />
                 </motion.div>
               )}
             </div>
@@ -93,7 +95,7 @@ export const CryptoPaymentsSection = () => {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 1.4 }}
-          className="mt-8 text-center text-sm text-[#7b7b7b]"
+          className="mt-8 text-center text-sm text-[var(--text-muted)]"
         >
           USDC on Base · Escrowed on acceptance · Released on AI approval
         </motion.p>

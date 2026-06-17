@@ -74,6 +74,9 @@ Fill in:
 | `AI_SERVICE_URL` | `http://localhost:4001` |
 | `AI_SERVICE_SECRET` | Shared secret for AI service auth |
 | `OPENAI_API_KEY` | OpenAI key for AI service |
+| `NEXT_PUBLIC_ESCROW_WALLET_ADDRESS` | Base wallet that receives USDC escrow deposits |
+| `BASE_RPC_URL` | Base RPC endpoint for on-chain escrow verification (optional) |
+| `ESCROW_MIN_CONFIRMATIONS` | Minimum block confirmations before accepting escrow funding (default `1`) |
 
 ### 4. Run development
 
@@ -121,7 +124,78 @@ Require header `x-ai-service-secret`.
 - `POST /score-worker-skills`
 - `POST /dispute-summary`
 
-## Security
+## Deploy on Vercel
+
+This monorepo uses **two separate Vercel projects** (web + AI service). Deploy the AI service first so you have its production URL for the web app.
+
+### Prerequisites
+
+1. [Vercel account](https://vercel.com) linked to your GitHub repo
+2. CLI login: `npx vercel login`
+3. In each Vercel project → **Settings → General**, enable **Include source files outside of the Root Directory in the Build Step** (required for `@taskforge/shared`)
+
+### 1. Deploy AI service
+
+```bash
+cd apps/ai-service
+npx vercel link          # Root Directory: apps/ai-service
+npx vercel --prod
+```
+
+Note the deployment URL (e.g. `https://taskforge-ai-service.vercel.app`). Test with `GET /health`.
+
+**Environment variables** (Vercel → Project → Settings → Environment Variables):
+
+| Variable | Environments | Notes |
+|----------|--------------|-------|
+| `OPENAI_API_KEY` | Production, Preview | OpenAI API key |
+| `SUPABASE_URL` | Production, Preview | Same as `NEXT_PUBLIC_SUPABASE_URL` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Production, Preview | Server-only |
+| `AI_SERVICE_SECRET` | Production, Preview | Strong random string; must match web app |
+
+### 2. Deploy web app
+
+```bash
+cd apps/web
+npx vercel link          # Root Directory: apps/web
+npx vercel --prod
+```
+
+**Environment variables** (Vercel → Project → Settings → Environment Variables):
+
+| Variable | Environments | Notes |
+|----------|--------------|-------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Production, Preview, Development | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Production, Preview, Development | Supabase anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Production, Preview | Server-only |
+| `NEXT_PUBLIC_PRIVY_APP_ID` | Production, Preview, Development | Privy app ID |
+| `PRIVY_APP_SECRET` | Production, Preview | Privy app secret |
+| `AI_SERVICE_URL` | Production, Preview | AI service URL from step 1 (no trailing slash) |
+| `AI_SERVICE_SECRET` | Production, Preview | Same value as AI service project |
+| `NEXT_PUBLIC_CHAIN_ID` | Production, Preview, Development | `8453` for Base mainnet |
+| `NEXT_PUBLIC_USDC_CONTRACT_ADDRESS` | Production, Preview, Development | Base USDC contract |
+| `NEXT_PUBLIC_ESCROW_WALLET_ADDRESS` | Production, Preview, Development | Escrow wallet address |
+| `BASE_RPC_URL` | Production, Preview | Optional; defaults to `https://mainnet.base.org` |
+| `ESCROW_MIN_CONFIRMATIONS` | Production, Preview | Optional; default `1` |
+
+### 3. Post-deploy checklist
+
+- **Privy dashboard**: add your Vercel web URL to allowed origins / redirect URLs
+- **Supabase**: confirm RLS policies and that the project allows your production domain if restricted
+- **Shared secret**: generate one `AI_SERVICE_SECRET` (e.g. `openssl rand -hex 32`) and set it on **both** projects
+- Redeploy web after setting `AI_SERVICE_URL` to the live AI service URL
+
+### Git-based deploys (recommended)
+
+Import the repo twice in Vercel:
+
+| Project | Root Directory | Framework |
+|---------|----------------|-----------|
+| `taskforge-web` | `apps/web` | Next.js |
+| `taskforge-ai-service` | `apps/ai-service` | Other |
+
+`vercel.json` in each app configures monorepo install/build commands automatically.
+
 
 - Service role key never exposed to the browser
 - Profile IDs derived from verified Privy tokens server-side

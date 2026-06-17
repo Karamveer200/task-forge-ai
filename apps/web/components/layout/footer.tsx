@@ -7,7 +7,7 @@ export const Footer = () => {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-auto border-t border-white/5 bg-[#08080c]/60 backdrop-blur-xl">
+    <footer id="site-footer" className="mt-auto border-t border-white/5 bg-[#08080c]/60 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
         <Text size="2" color="gray">
           © {year} {APP_NAME}. Escrow-powered task marketplace.

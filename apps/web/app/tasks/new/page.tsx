@@ -4,10 +4,9 @@ import { usePrivy } from '@privy-io/react-auth'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Heading, Text } from 'frosted-ui'
+import { ConnectWalletPrompt } from '@/components/auth/sign-in-required'
 import { AppShell } from '@/components/layout/app-shell'
 import { CreateTaskAIForm } from '@/components/tasks/create-task-ai-form'
-import { GlassPanel } from '@/components/ui/glass-panel'
-import { APP_NAME } from '@/lib/constants'
 import { useCreateTask } from '@/hooks/use-tasks'
 import type { CreateTaskInput } from '@taskforge/shared'
 
@@ -32,19 +31,7 @@ export default function NewTaskPage() {
         </div>
 
         {!authenticated ? (
-          <GlassPanel className="p-12 text-center">
-            <Heading size="5" className="mb-3">Connect to post tasks</Heading>
-            <Text size="3" className="mb-6 text-white/50">
-              Sign in with your wallet to create and fund tasks on {APP_NAME}.
-            </Text>
-            <button
-              type="button"
-              onClick={login}
-              className="cursor-pointer rounded-lg bg-[var(--whop-orange)] px-6 py-2.5 text-sm font-medium text-white hover:bg-[var(--whop-orange-hover)]"
-            >
-              Connect Wallet
-            </button>
-          </GlassPanel>
+          <ConnectWalletPrompt onConnect={login} variant="createTask" />
         ) : (
           <CreateTaskAIForm onSubmit={handleCreate} />
         )}

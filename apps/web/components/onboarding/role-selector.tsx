@@ -48,6 +48,30 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
     }
   }
 
+  const handleRoleKeyDown = (e: React.KeyboardEvent, currentRole: UserRole) => {
+    const currentIndex = roles.findIndex((r) => r.value === currentRole)
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      const next = roles[(currentIndex + 1) % roles.length]
+      setSelected(next.value)
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      const prev = roles[(currentIndex - 1 + roles.length) % roles.length]
+      setSelected(prev.value)
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault()
+      setSelected(currentRole)
+    }
+  }
+
+  const handleGroupKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && selected && !isSubmitting) {
+      e.preventDefault()
+      handleConfirm()
+    }
+  }
+
   return (
     <Dialog.Root
       open={open}
@@ -66,7 +90,12 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
           Select how you want to use {APP_NAME}. You can change this later in settings.
         </Dialog.Description>
 
-        <div className="mt-6 flex flex-col gap-3" role="radiogroup" aria-label="Account role">
+        <div
+          className="mt-6 flex flex-col gap-3"
+          role="radiogroup"
+          aria-label="Account role"
+          onKeyDown={handleGroupKeyDown}
+        >
           {roles.map((role) => {
             const isSelected = selected === role.value
             return (
@@ -75,7 +104,9 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
+                tabIndex={isSelected || (!selected && role.value === roles[0].value) ? 0 : -1}
                 onClick={() => setSelected(role.value)}
+                onKeyDown={(e) => handleRoleKeyDown(e, role.value)}
                 disabled={isSubmitting}
                 className={cn(
                   'group relative cursor-pointer overflow-hidden rounded-xl border p-4 text-left transition-colors',
@@ -114,6 +145,7 @@ export const RoleSelector = ({ open, onOpenChange, onSelect }: RoleSelectorProps
             type="button"
             onClick={handleConfirm}
             disabled={!selected || isSubmitting}
+            aria-disabled={!selected || isSubmitting}
             className={cn(
               'rounded-lg px-6 py-2.5 text-sm font-medium transition-colors',
               selected

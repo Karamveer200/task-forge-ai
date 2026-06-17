@@ -4,7 +4,7 @@ import {
   generateTaskRequestSchema,
   scoreWorkerSkillsRequestSchema,
   disputeSummaryRequestSchema,
-} from "@taskforge/shared";
+} from "@taskforge/shared/node";
 import { getSupabase } from "../lib/supabase.js";
 import {
   reviewSubmissionWithAI,
@@ -19,8 +19,6 @@ const authMiddleware = (
   next: NextFunction,
 ): void => {
   const secret = req.headers["x-ai-service-secret"];
-
-  console.log("secret", secret);
 
   if (secret !== process.env.AI_SERVICE_SECRET) {
     res.status(401).json({ error: "Unauthorized" });

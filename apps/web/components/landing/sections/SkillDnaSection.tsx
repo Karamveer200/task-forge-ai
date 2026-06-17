@@ -12,6 +12,8 @@ import {
 import { GlassCard } from '@/components/landing/glass-card'
 import { SectionLabel } from '@/components/landing/section-label'
 import { SKILL_DNA_SKILLS } from '@/lib/landing/frame-config'
+import { glassSectionClass } from '@/lib/landing/tokens'
+import { cn } from '@/lib/utils'
 
 export const SkillDnaSection = () => {
   const ref = useRef<HTMLElement>(null)
@@ -26,9 +28,9 @@ export const SkillDnaSection = () => {
     <section
       ref={ref}
       aria-labelledby="skill-dna-heading"
-      className="border-t border-white/5 bg-[#111111] px-4 py-24 sm:px-8 lg:px-16 lg:py-32"
+      className="relative px-4 py-24 sm:px-8 lg:px-16 lg:py-32"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div className={cn(glassSectionClass, 'relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2')}>
         <motion.div
           initial={{ opacity: 0, x: -32 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -37,11 +39,11 @@ export const SkillDnaSection = () => {
           <SectionLabel className="mb-5">Skill DNA</SectionLabel>
           <h2
             id="skill-dna-heading"
-            className="text-3xl font-semibold tracking-tight text-[#eeeeee] sm:text-4xl lg:text-5xl"
+            className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl"
           >
             Your work becomes your reputation.
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-[#b4b4b4]">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--text-secondary)]">
             Every completed task builds your verified skill profile. Higher scores unlock premium
             opportunities and better rates.
           </p>
@@ -77,10 +79,10 @@ export const SkillDnaSection = () => {
               {SKILL_DNA_SKILLS.map((skill) => (
                 <div
                   key={skill.name}
-                  className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-center backdrop-blur-sm"
+                  className="rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-center backdrop-blur-md"
                 >
-                  <p className="text-xs text-[#7b7b7b]">{skill.name}</p>
-                  <p className="text-sm font-semibold tabular-nums text-[#FA4616]">{skill.value}</p>
+                  <p className="text-xs text-[var(--text-muted)]">{skill.name}</p>
+                  <p className="text-sm font-semibold tabular-nums text-[var(--whop-orange)]">{skill.value}</p>
                 </div>
               ))}
             </div>

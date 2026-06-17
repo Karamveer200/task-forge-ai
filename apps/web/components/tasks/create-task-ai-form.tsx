@@ -76,7 +76,8 @@ export const CreateTaskAIForm = ({ onSubmit, className }: CreateTaskAIFormProps)
       })
 
       if (!res.ok) {
-        throw new Error('AI task builder failed')
+        const payload = (await res.json().catch(() => null)) as { error?: string } | null
+        throw new Error(payload?.error ?? 'AI task builder failed')
       }
 
       const data = (await res.json()) as AITaskBuilderResponse
@@ -90,8 +91,10 @@ export const CreateTaskAIForm = ({ onSubmit, className }: CreateTaskAIFormProps)
         'payout_amount',
         Math.round((data.suggested_payout_min + data.suggested_payout_max) / 2),
       )
-    } catch {
-      setAiError('Could not generate task details. Try again.')
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Could not generate task details. Try again.'
+      setAiError(message)
     } finally {
       setIsImproving(false)
     }
@@ -158,54 +161,70 @@ export const CreateTaskAIForm = ({ onSubmit, className }: CreateTaskAIFormProps)
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <Text size="2" weight="medium" className="text-white/80">Title</Text>
+            <label htmlFor="task-title" className="text-sm font-medium text-white/80">
+              Title
+            </label>
             <TextField.Root>
               <TextField.Input
+                id="task-title"
                 {...register('title')}
                 placeholder="Task title"
                 aria-invalid={!!errors.title}
+                aria-describedby={errors.title ? 'task-title-error' : undefined}
               />
             </TextField.Root>
             {errors.title && (
-              <Text size="1" color="red">{errors.title.message}</Text>
+              <Text id="task-title-error" size="1" color="red" role="alert">{errors.title.message}</Text>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Text size="2" weight="medium" className="text-white/80">Category</Text>
+            <label htmlFor="task-category" className="text-sm font-medium text-white/80">
+              Category
+            </label>
             <TextField.Root>
               <TextField.Input
+                id="task-category"
                 {...register('category')}
                 placeholder="e.g. Design, Development, Marketing"
                 aria-invalid={!!errors.category}
+                aria-describedby={errors.category ? 'task-category-error' : undefined}
               />
             </TextField.Root>
             {errors.category && (
-              <Text size="1" color="red">{errors.category.message}</Text>
+              <Text id="task-category-error" size="1" color="red" role="alert">{errors.category.message}</Text>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Text size="2" weight="medium" className="text-white/80">Description</Text>
+            <label htmlFor="task-description" className="text-sm font-medium text-white/80">
+              Description
+            </label>
             <TextArea
+              id="task-description"
               {...register('description')}
               placeholder="Detailed task description"
               rows={4}
               aria-invalid={!!errors.description}
+              aria-describedby={errors.description ? 'task-description-error' : undefined}
             />
             {errors.description && (
-              <Text size="1" color="red">{errors.description.message}</Text>
+              <Text id="task-description-error" size="1" color="red" role="alert">{errors.description.message}</Text>
             )}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <Text size="2" weight="medium" className="text-white/80">
+          <fieldset className="flex flex-col gap-2 border-0 p-0">
+            <legend className="text-sm font-medium text-white/80">
               Acceptance Criteria
-            </Text>
+            </legend>
             {fields.map((field, index) => (
               <div key={field.id} className="flex gap-2">
+                <label htmlFor={`criterion-${index}`} className="sr-only">
+                  Criterion {index + 1}
+                </label>
                 <TextField.Root className="flex-1">
                   <TextField.Input
+                    id={`criterion-${index}`}
                     {...register(`acceptance_criteria.${index}` as const)}
                     placeholder={`Criterion ${index + 1}`}
                   />
@@ -235,27 +254,34 @@ export const CreateTaskAIForm = ({ onSubmit, className }: CreateTaskAIFormProps)
               <Plus className="size-4" aria-hidden />
               Add Criterion
             </Button>
-          </div>
+          </fieldset>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <Text size="2" weight="medium" className="text-white/80">Payout (USDC)</Text>
+              <label htmlFor="task-payout" className="text-sm font-medium text-white/80">
+                Payout (USDC)
+              </label>
               <TextField.Root>
                 <TextField.Input
+                  id="task-payout"
                   type="number"
                   step="0.01"
                   {...register('payout_amount', { valueAsNumber: true })}
                   aria-invalid={!!errors.payout_amount}
+                  aria-describedby={errors.payout_amount ? 'task-payout-error' : undefined}
                 />
               </TextField.Root>
               {errors.payout_amount && (
-                <Text size="1" color="red">{errors.payout_amount.message}</Text>
+                <Text id="task-payout-error" size="1" color="red" role="alert">{errors.payout_amount.message}</Text>
               )}
             </div>
             <div className="flex flex-col gap-1.5">
-              <Text size="2" weight="medium" className="text-white/80">Skills (comma-separated)</Text>
+              <label htmlFor="task-skills" className="text-sm font-medium text-white/80">
+                Skills (comma-separated)
+              </label>
               <TextField.Root>
                 <TextField.Input
+                  id="task-skills"
                   defaultValue={skillsValue?.join(', ') ?? ''}
                   onChange={(e) => handleSkillsChange(e.target.value)}
                   placeholder="React, TypeScript, Figma"

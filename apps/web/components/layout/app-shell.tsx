@@ -11,6 +11,7 @@ import {
 } from "@/components/layout/command-palette";
 import { RoleSelector } from "@/components/onboarding/role-selector";
 import { LiveActivityTicker } from "@/components/feed/live-activity-ticker";
+import { AccessibilityShell } from "@/components/a11y";
 import { useProfileStore } from "@/stores/profile-store";
 import { useSyncProfile } from "@/hooks/use-profile";
 import { useLiveFeed } from "@/hooks/use-feed";
@@ -24,20 +25,22 @@ type AppShellProps = {
 export const AppShell = ({ children, showTicker = false }: AppShellProps) => {
   const { open, setOpen } = useCommandPalette();
   const { authenticated, ready } = usePrivy();
-  const { activeProfile, selectedRole } = useProfileStore();
+  const { activeProfile, selectedRole, isLoading } = useProfileStore();
   const { syncProfile } = useSyncProfile();
   const { items: feedItems } = useLiveFeed();
   const [showRoleSelector, setShowRoleSelector] = useState(false);
 
   const role = activeProfile?.role ?? selectedRole;
 
+  console.log("showing role selector", activeProfile, selectedRole, isLoading);
   useEffect(() => {
-    if (!ready || !authenticated || !activeProfile) return;
-
+    if (!ready || !authenticated) return;
+    if (isLoading) return;
     if (activeProfile?.role) return;
     if (selectedRole) return;
+
     setShowRoleSelector(true);
-  }, [ready, authenticated, activeProfile?.role, selectedRole]);
+  }, [ready, authenticated, isLoading, activeProfile, selectedRole]);
 
   const handleRoleSelect = async (newRole: UserRole) => {
     await syncProfile({ role: newRole });
@@ -49,9 +52,16 @@ export const AppShell = ({ children, showTicker = false }: AppShellProps) => {
       <AppBackground />
       {showTicker && <LiveActivityTicker items={feedItems} />}
       <Navbar role={role} onOpenCommandPalette={() => setOpen(true)} />
-      <main className="flex w-full min-w-0 flex-1 flex-col">{children}</main>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex w-full min-w-0 flex-1 flex-col outline-none"
+      >
+        {children}
+      </main>
       <Footer />
       <CommandPalette open={open} onOpenChange={setOpen} />
+      <AccessibilityShell onOpenCommandPalette={() => setOpen(true)} />
 
       <RoleSelector
         open={showRoleSelector}

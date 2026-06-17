@@ -13,6 +13,9 @@ export const formatUsd = (amount: number, symbol = 'USDC') =>
 
 export const getBaseScanTxUrl = (hash: string) => `https://basescan.org/tx/${hash}`
 
+export const getBaseScanAddressUrl = (address: string) =>
+  `https://basescan.org/address/${address}`
+
 export const getTrustScoreColor = (score: number): 'success' | 'warning' | 'danger' | 'gray' => {
   if (score >= 80) return 'success'
   if (score >= 60) return 'warning'

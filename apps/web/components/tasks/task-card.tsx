@@ -27,30 +27,50 @@ export const TaskCard = ({
   const businessName = task.business?.display_name ?? 'Verified Business'
   const trustScore = task.business?.trust_score ?? 50
 
-  const handleWatchlistClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
+  const handleWatchlistClick = () => {
     setWatchlisted(!watchlisted)
     onWatchlistToggle?.(task.id)
   }
 
   return (
-    <motion.div
+    <motion.article
       whileHover={{ y: -4, scale: 1.01 }}
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      className={cn('group', className)}
+      className={cn('group relative', className)}
     >
-      <Link href={`/tasks/${task.id}`} className="block cursor-pointer">
-        <Card
-          variant="surface"
-          size="3"
-          className="relative overflow-hidden border border-white/5 bg-white/[0.03] transition-shadow group-hover:border-white/10 group-hover:shadow-xl group-hover:shadow-[var(--whop-orange)]/5"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--whop-orange)]/5 via-transparent to-amber-500/5 opacity-0 transition-opacity group-hover:opacity-100"
-          />
+      <Card
+        variant="surface"
+        size="3"
+        className="relative overflow-hidden border border-white/5 bg-white/[0.03] transition-shadow group-hover:border-white/10 group-hover:shadow-xl group-hover:shadow-[var(--whop-orange)]/5"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--whop-orange)]/5 via-transparent to-amber-500/5 opacity-0 transition-opacity group-hover:opacity-100"
+        />
 
+        <button
+          type="button"
+          onClick={handleWatchlistClick}
+          className={cn(
+            'absolute right-3 top-3 z-10 cursor-pointer rounded-lg p-1.5 transition-colors',
+            watchlisted
+              ? 'text-rose-400 hover:text-rose-300'
+              : 'text-white/30 hover:bg-white/5 hover:text-rose-400',
+          )}
+          aria-label={watchlisted ? 'Remove from watchlist' : 'Add to watchlist'}
+          aria-pressed={watchlisted}
+        >
+          <Heart
+            className={cn('size-4', watchlisted && 'fill-current')}
+            aria-hidden
+          />
+        </button>
+
+        <Link
+          href={`/tasks/${task.id}`}
+          className="block cursor-pointer pr-10"
+          aria-label={`View task: ${task.title}`}
+        >
           <div className="relative flex flex-col gap-4 p-1">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
@@ -61,25 +81,8 @@ export const TaskCard = ({
                   {task.category}
                 </Text>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 items-center pr-6">
                 <StatusPill status={task.status} />
-                <button
-                  type="button"
-                  onClick={handleWatchlistClick}
-                  className={cn(
-                    'cursor-pointer rounded-lg p-1.5 transition-colors',
-                    watchlisted
-                      ? 'text-rose-400 hover:text-rose-300'
-                      : 'text-white/30 hover:bg-white/5 hover:text-rose-400',
-                  )}
-                  aria-label={watchlisted ? 'Remove from watchlist' : 'Add to watchlist'}
-                  aria-pressed={watchlisted}
-                >
-                  <Heart
-                    className={cn('size-4', watchlisted && 'fill-current')}
-                    aria-hidden
-                  />
-                </button>
               </div>
             </div>
 
@@ -136,8 +139,8 @@ export const TaskCard = ({
               </div>
             </div>
           </div>
-        </Card>
-      </Link>
-    </motion.div>
+        </Link>
+      </Card>
+    </motion.article>
   )
 }

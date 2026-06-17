@@ -5,6 +5,8 @@ import { motion, useInView } from 'framer-motion'
 import { GlassCard } from '@/components/landing/glass-card'
 import { SectionLabel } from '@/components/landing/section-label'
 import { MARKETPLACE_TASKS } from '@/lib/landing/frame-config'
+import { glassSectionClass } from '@/lib/landing/tokens'
+import { cn } from '@/lib/utils'
 
 const FEED_ITEMS = [...MARKETPLACE_TASKS, ...MARKETPLACE_TASKS]
 
@@ -38,9 +40,9 @@ export const LiveMarketplaceSection = () => {
     <section
       ref={ref}
       aria-labelledby="marketplace-heading"
-      className="border-t border-white/5 bg-[#0a0a0a] px-4 py-24 sm:px-8 lg:px-16 lg:py-32"
+      className="relative px-4 py-24 sm:px-8 lg:px-16 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -50,7 +52,7 @@ export const LiveMarketplaceSection = () => {
           <SectionLabel className="mb-5">Live marketplace</SectionLabel>
           <h2
             id="marketplace-heading"
-            className="text-3xl font-semibold tracking-tight text-[#eeeeee] sm:text-4xl lg:text-5xl"
+            className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl"
           >
             Opportunities never stop moving.
           </h2>
@@ -60,16 +62,16 @@ export const LiveMarketplaceSection = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="relative mx-auto max-w-lg"
-          style={{ height: '300px' }}
+          className={cn(glassSectionClass, 'relative mx-auto max-w-lg')}
+          style={{ height: '340px' }}
         >
-          <GlassCard padding="md" className="relative size-full overflow-hidden">
+          <GlassCard padding="md" className="relative size-full overflow-hidden border-0 bg-transparent shadow-none">
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#0a0a0a]/90 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#0d0d12]/95 to-transparent"
               aria-hidden
             />
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-[#0a0a0a]/90 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-[#0d0d12]/95 to-transparent"
               aria-hidden
             />
 
@@ -77,13 +79,13 @@ export const LiveMarketplaceSection = () => {
               {FEED_ITEMS.map((task, i) => (
                 <div
                   key={`${task.title}-${i}`}
-                  className="flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3 backdrop-blur-sm"
+                  className="flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3 backdrop-blur-md"
                 >
                   <div>
-                    <p className="text-sm font-medium text-[#eeeeee]">{task.title}</p>
-                    <p className="text-xs text-[#7b7b7b]">Open · Verified business</p>
+                    <p className="text-sm font-medium text-[var(--text-primary)]">{task.title}</p>
+                    <p className="text-xs text-[var(--text-muted)]">Open · Verified business</p>
                   </div>
-                  <span className="text-lg font-semibold tabular-nums text-[#FA4616]">
+                  <span className="text-lg font-semibold tabular-nums text-[var(--whop-orange)]">
                     {task.amount}
                   </span>
                 </div>
